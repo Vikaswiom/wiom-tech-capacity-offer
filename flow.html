@@ -1,0 +1,185 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technician Capacity Offer — flow simulator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Noto Sans Devanagari",system-ui,sans-serif}
+body{background:#E9E5EF;color:#181022;min-height:100vh}
+.top{background:#3f2a44;color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:17px;font-weight:800;flex:1}
+.top a{color:#f3c6e6;font-size:13px;font-weight:700;text-decoration:none}
+.main{display:flex;gap:24px;padding:22px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.phone{flex:none;width:395px;height:820px;border-radius:40px;background:#16121c;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:sticky;top:16px}
+.phone iframe{width:100%;height:100%;border:0;border-radius:31px;background:#fff}
+.panel{flex:1;min-width:340px;max-width:640px;display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border-radius:16px;padding:15px 16px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.box h2{font-size:12px;font-weight:800;color:#6b6478;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.lc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lc .s{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#F1EEF5;color:#8a8296;border:1.5px solid transparent;white-space:nowrap}
+.lc .s.on{background:#D9008D;color:#fff;box-shadow:0 4px 12px rgba(217,0,141,.3)}
+.lc .s.done{background:#E6F6EE;color:#008043}
+.lc .ar{color:#b8b0c4;font-weight:800;font-size:12px}
+.lc .br{width:100%;height:4px}
+.clock{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.clock .t{font-size:20px;font-weight:800;letter-spacing:-.5px}
+.clock .st{font-size:12px;font-weight:800;color:#6D17CE;background:#F4EBFC;padding:4px 10px;border-radius:999px}
+.grp{margin-top:4px}
+.grp .who{font-size:11.5px;font-weight:800;color:#6b6478;margin:10px 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{border:0;border-radius:11px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;background:#F4EBFC;color:#4a1a96}
+.btns button.csp{background:#FFE3F3;color:#9a0064}
+.btns button.wiom{background:#E6F6EE;color:#0b5c33}
+.btns button.time{background:#FFF6DA;color:#7a4a00}
+.btns button:hover{filter:brightness(.96)}
+.btns button:disabled{opacity:.35;cursor:default}
+.hint{font-size:12px;color:#6b6478;line-height:1.55;margin-top:8px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nums div{background:#F7F5FA;border-radius:10px;padding:8px;text-align:center}
+.nums b{display:block;font-size:18px}.nums span{font-size:10.5px;color:#6b6478;font-weight:700}
+.log{max-height:260px;overflow:auto;font-size:11.5px;line-height:1.5}
+.log div{padding:5px 0;border-top:1px solid #F1EEF5;display:flex;gap:8px}
+.log div:first-child{border-top:0}
+.log .tg{flex:none;font-weight:800;font-size:10px;padding:1px 7px;border-radius:6px;height:fit-content}
+.log .tg.ct{background:#FFE3F3;color:#9a0064}.log .tg.be{background:#E6F6EE;color:#0b5c33}.log .tg.tm{background:#FFF6DA;color:#7a4a00}
+.log code{color:#6b6478;font-size:10.5px;word-break:break-all}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.pre button{border:1.5px solid #e0d6ea;background:#fff;border-radius:11px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:#3f2a44}
+</style></head><body>
+<div class="top"><h1>Technician Capacity Offer · CSP flow simulator</h1>
+<a href="gallery.html">सभी स्क्रीन एक साथ →</a><a href="index.html?case=tracking">अकेला पेज →</a></div>
+<div class="main">
+<div class="phone"><iframe id="ph" title="CSP page"></iframe></div>
+<div class="panel">
+  <div class="box"><h2>Lifecycle (PRD §5)</h2><div class="lc" id="lc"></div>
+    <div class="hint">गुलाबी = अभी की स्थिति। नीचे के बटन दबाकर CSP या Wiom का अगला कदम चलाएँ — फ़ोन की स्क्रीन उसी हिसाब से बदलेगी। फ़ोन में "ऑफ़र लें" भी सच में काम करता है।</div></div>
+  <div class="box"><div class="clock"><span class="t" id="clk"></span><span class="st" id="stl"></span></div>
+    <div id="acts"></div></div>
+  <div class="box"><h2>अभी के आँकड़े</h2><div class="nums" id="nums"></div></div>
+  <div class="box"><h2>पूरी कहानी एक क्लिक में</h2><div class="pre">
+    <button onclick="play('happy')">✅ पास: टेक्नीशियन जोड़ा, 29%</button>
+    <button onclick="play('fail2')">⚠️ फ़ेल: शर्त 2 (20%) → वापसी</button>
+    <button onclick="play('fail1')">⚠️ फ़ेल: टेक्नीशियन को काम नहीं दिया</button>
+    <button onclick="play('lapse')">⏸ ऑफ़र नहीं लिया → बंद</button>
+    <button onclick="play('delay')">⏰ पैसे में देर</button>
+    <button onclick="play('low')">🔢 10 से कम इंस्टॉल</button>
+    <button onclick="play('notlisted')">🚫 लिस्ट से बाहर CSP</button>
+    <button onclick="reset()">↺ शुरू से</button></div></div>
+  <div class="box"><h2>इवेंट लॉग</h2><div class="log" id="log"></div>
+    <div class="hint"><b>CT</b> = पेज से CleverTap इवेंट · <b>सिस्टम</b> = Wiom बैकएंड/Ops का कदम (पेज नहीं भेजता) · <b>समय</b> = घड़ी आगे बढ़ी</div></div>
+</div></div>
+
+<script>
+var IST=330*60000,DEADLINE=Date.parse('2026-12-15T23:59:59+05:30'),CHECK=Date.parse('2027-01-01T00:00:00+05:30');
+var AMOUNT=10000,RATE=25,HOLD=25,MIN=10,WS=10,WE=19;
+var rec,now,state='',hist=[],names=['रवि','मोहन','दीपक','सलीम'],playing=0;
+function T(s){return Date.parse(s+':00+05:30')}
+function pad(n){return (n<10?'0':'')+n}
+function fmt(t){var d=new Date(t+IST);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())}
+var HM=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],HD=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
+function nice(t){var d=new Date(t+IST);return HD[d.getUTCDay()]+' · '+d.getUTCDate()+' '+HM[d.getUTCMonth()]+' '+d.getUTCFullYear()+' · '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())}
+function iso(t){return fmt(t)+':00+05:30'}
+function addWH(t,h){var left=h*60,g=0;while(left>0&&g++<50){var d=new Date(t+IST),m=d.getUTCHours()*60+d.getUTCMinutes(),s=WS*60,e=WE*60,d0=t-m*60000-d.getUTCSeconds()*1000-d.getUTCMilliseconds();
+  if(d.getUTCDay()===0||m>=e){t=d0+864e5+s*60000;continue}if(m<s){t=d0+s*60000;continue}var k=Math.min(left,e-m);t+=k*60000;left-=k}return t}
+function active(){var n=0;(rec.techs||[]).forEach(function(x){if(x.tasks>0)n++});return n}
+function held(){var h=0;(rec.recovery||[]).forEach(function(x){h+=x.held});return h}
+
+var RUN=0;
+function reset(){RUN++;rec={nov_techs:0,techs:[],offered:0,completed:0,open:0,declined:0,timed_out:0};now=T('2026-12-08T10:30');hist=[];document.getElementById('log').innerHTML='';log('tm','ऑफ़र लाइव · 8 दिसंबर 10:00 (लिस्ट वाले CSP)');show()}
+function snap(){hist.push(JSON.stringify({rec:rec,now:now}))}
+function undo(){if(!hist.length)return;var h=JSON.parse(hist.pop());rec=h.rec;now=h.now;log('tm','↶ एक कदम पीछे');show()}
+function log(tag,msg,code){var l=document.getElementById('log'),d=document.createElement('div');
+  d.innerHTML='<span class="tg '+tag+'">'+({ct:'CT',be:'सिस्टम',tm:'समय'}[tag])+'</span><span>'+msg+(code?'<br><code>'+code+'</code>':'')+'</span>';l.insertBefore(d,l.firstChild)}
+function show(){document.getElementById('ph').src='index.html?rec='+encodeURIComponent(JSON.stringify(rec))+'&now='+fmt(now);document.getElementById('clk').textContent=nice(now);nums()}
+function nums(){var r=rec||{};document.getElementById('nums').innerHTML=r.__notlisted?'<div style="grid-column:1/-1">लिस्ट से बाहर — कोई आँकड़ा नहीं</div>':
+  [['नवंबर टेक्नीशियन',r.nov_techs||0],['अभी (काम मिला)',active()],['इंस्टॉल मिले',r.offered||0],['पूरे',r.completed||0],['चालू',r.open||0],['मना',r.declined||0],['समय निकला',r.timed_out||0],['वापस हुए','₹'+held().toLocaleString('en-IN')]]
+  .map(function(x){return '<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('')}
+
+/* lifecycle strip */
+var LC=[['offered','Offered · ऑफ़र दिखा'],['optedin','Opted in · ऑफ़र लिया'],['tracking','Paid · प्रोग्रेस'],['checking','Check · 1 जनवरी'],['kept','Kept · ₹ आपके'],'br',['lapsed','Lapsed · बंद'],['delayed','Delayed · पैसे में देर'],['lowcount','<10 इंस्टॉल'],['recover','Recovering · वापसी'],['recovered','Recovered · पूरी'],['notlisted','लिस्ट से बाहर']];
+var ORDER=['offered','optedin','tracking','checking','kept'];
+function strip(){document.getElementById('lc').innerHTML=LC.map(function(x,i){if(x==='br')return '<span class="br"></span>';
+  var cls=x[0]===state?'on':(ORDER.indexOf(x[0])>-1&&ORDER.indexOf(state)>ORDER.indexOf(x[0])?'done':'');
+  if((state==='recover'||state==='recovered'||state==='lowcount')&&['offered','optedin','tracking','checking'].indexOf(x[0])>-1)cls='done';
+  if(state==='recovered'&&x[0]==='recover')cls='done';if(state==='delayed'&&x[0]==='offered')cls='done';
+  var nxt=LC[i+1];return '<span class="s '+cls+'">'+x[1]+'</span>'+(nxt&&nxt!=='br'&&i<4?'<span class="ar">→</span>':'')}).join('')}
+
+/* actions per state */
+function B(cls,label,fn,dis){return '<button class="'+cls+'" '+(dis?'disabled':'')+' onclick="'+fn+'">'+label+'</button>'}
+function acts(){
+  var a='',S=state,r=rec;
+  if(S==='offered')a+='<div class="grp"><div class="who">👤 CSP क्या करे</div><div class="btns">'+B('csp','"ऑफ़र लें" दबाया',"act('optin')")+B('csp','"अभी नहीं" दबाया',"act('notnow')")+'</div></div>'+
+     '<div class="grp"><div class="who">⏱ समय</div><div class="btns">'+B('time','अगला दिन',"act('day')")+B('time','15 दिसंबर निकल गया',"act('deadline')")+'</div></div>'+
+     '<div class="hint">या फ़ोन में ही ✓ लगाकर "₹10,000 का ऑफ़र लें" दबाएँ।</div>';
+  if(S==='optedin'||S==='delayed')a+='<div class="grp"><div class="who">🏦 Wiom (Payments)</div><div class="btns">'+B('wiom',S==='delayed'?'देर से पैसे भेजे':'3 घंटे के अंदर ₹10,000 भेजे',"act('pay')")+'</div></div>'+
+     (S==='optedin'?'<div class="grp"><div class="who">⏱ समय</div><div class="btns">'+B('time','3 वर्किंग घंटे निकल गए, पैसे नहीं आए',"act('late')")+'</div></div>':'<div class="hint">AC-FAIL-1: Ops को अलर्ट जाता है (CLARIFY: देर होने पर CSP को क्या मिलेगा)।</div>');
+  if(S==='tracking'){
+    var zero=(r.techs||[]).some(function(x){return !x.tasks});
+    a+='<div class="grp"><div class="who">👤 CSP — टेक्नीशियन (शर्त 1)</div><div class="btns">'+B('csp','नया टेक्नीशियन जोड़ा',"act('addtech')",(r.techs||[]).length>=names.length)+B('csp','टेक्नीशियन को काम दिया',"act('task')",!(r.techs||[]).length)+B('csp','खुद (मालिक) ने काम किया',"act('ownerwork')")+'</div></div>'+
+       '<div class="grp"><div class="who">👤 CSP — इंस्टॉल (शर्त 2)</div><div class="btns">'+B('wiom','Wiom ने इंस्टॉल दिया, CSP ने लिया',"act('offer')")+B('csp','लिया हुआ इंस्टॉल पूरा किया',"act('complete')",!r.open)+B('csp','इंस्टॉल मना किया',"act('decline')")+B('csp','इंस्टॉल का समय निकल गया',"act('timeout')")+'</div></div>'+
+       '<div class="grp"><div class="who">⏱ समय</div><div class="btns">'+B('time','5 दिन आगे',"act('5d')",now>=T('2026-12-27T00:00'))+B('time','1 जनवरी — चेक का दिन',"act('check')")+'</div></div>'+
+       (zero?'<div class="hint">0 काम वाला टेक्नीशियन शर्त 1 में नहीं गिना जाता — उसे काम दें।</div>':'');
+  }
+  if(S==='checking')a+='<div class="grp"><div class="who">🧑‍💼 Wiom Ops (हाथ से चेक)</div><div class="btns">'+B('wiom','नतीजा भेजा',"act('result')")+'</div></div><div class="hint">पेज खुद पास/फ़ेल तय नहीं करता — नतीजा Ops के भेजने पर ही दिखता है (G3)।</div>';
+  if(S==='recover')a+='<div class="grp"><div class="who">🏦 वॉलेट में पैसे आए (25% कटेगा)</div><div class="btns">'+B('wiom','₹8,000 आए',"act('credit',8000)")+B('wiom','₹2,000 आए',"act('credit',2000)")+B('wiom','₹20,000 आए',"act('credit',20000)")+'</div></div>';
+  if(S==='kept'||S==='recovered'||S==='lapsed'||S==='notlisted')a+='<div class="hint">कहानी यहीं खत्म — '+(S==='kept'?'₹10,000 CSP के रहे।':S==='recovered'?'पूरी वापसी हो गई, अब कोई कटौती नहीं।':S==='lapsed'?'ऑफ़र बंद, CSP के लिए सब पहले जैसा (B1)।':'लिस्ट से बाहर CSP को ऑफ़र का कोई निशान नहीं दिखता (B1)।')+'</div>';
+  if(S==='lowcount')a+='<div class="hint">PRD R7 अभी CLARIFY है: फ़ैसला (जज करें / समय बढ़ाएँ / वापसी) Mukul को तय करना है।</div>';
+  a+='<div class="grp"><div class="btns" style="margin-top:12px">'+B('','↶ एक कदम पीछे',"undo()",!hist.length)+B('','↺ शुरू से',"reset()")+'</div></div>';
+  document.getElementById('acts').innerHTML=a;
+}
+
+function act(k,v){
+  snap();var r=rec;
+  switch(k){
+    case 'optin':r.optin_at=iso(now);log('ct','CSP ने ऑफ़र लिया','CSP_TechCapacity_OptIn');break;
+    case 'notnow':log('ct','CSP ने "अभी नहीं" दबाया — पॉप-अप कल फिर दिखेगा','CSP_TechCapacity_Closed {via:later}');now+=864e5;log('tm','अगला दिन');break;
+    case 'day':now=Math.min(now+864e5,DEADLINE);log('tm','अगला दिन');break;
+    case 'deadline':now=T('2026-12-16T09:00');log('tm','15 दिसंबर 23:59 निकल गया — ऑफ़र बंद');break;
+    case 'pay':var due=addWH(Date.parse(r.optin_at),3);if(now<due)now=Math.min(due-50*60000,Math.max(now,Date.parse(r.optin_at)+130*60000));r.paid_at=iso(now);log('be','वॉलेट में ₹10,000 क्रेडिट (एक बार, G2)');break;
+    case 'late':now=addWH(Date.parse(r.optin_at),3)+20*60000;log('tm','3 वर्किंग घंटे निकल गए');log('be','Ops को अलर्ट: पैसे नहीं गए');break;
+    case 'addtech':var n=names[(r.techs||[]).length];r.techs=(r.techs||[]).concat([{name:n,tasks:0}]);log('be','टेक्नीशियन '+n+' जोड़ा — अभी 0 काम, गिना नहीं');break;
+    case 'task':var t=null;r.techs.forEach(function(x){if(!t&&!x.tasks)t=x});t=t||r.techs[0];t.tasks++;log('be',t.name+' को काम मिला ('+t.tasks+')');break;
+    case 'ownerwork':log('be','मालिक ने खुद काम किया — शर्त 1 में नहीं गिना जाता');break;
+    case 'offer':r.offered++;r.open++;log('be','नया इंस्टॉल मिला और लिया');break;
+    case 'complete':r.open--;r.completed++;log('be','इंस्टॉल पूरा (task completion handshake)');break;
+    case 'decline':r.offered++;r.declined++;log('be','इंस्टॉल मना किया — फिर भी गिना जाएगा');break;
+    case 'timeout':r.offered++;r.timed_out++;log('be','इंस्टॉल का समय निकला — फिर भी गिना जाएगा');break;
+    case '5d':now=Math.min(now+5*864e5,T('2026-12-31T20:00'));log('tm','5 दिन आगे');break;
+    case 'check':if(r.open){log('be',r.open+' चालू इंस्टॉल का स्लॉट 31 दिसंबर तक खत्म, पूरे नहीं हुए → छूटे');r.open=0}now=T('2027-01-01T11:00');log('tm','1 जनवरी 2027 — चेक');break;
+    case 'result':var a=active(),need=r.nov_techs+1,ok1=a>=need,ok2=r.offered>0&&r.completed*100>=r.offered*RATE,
+      o=r.offered<MIN?'lowcount':(ok1&&ok2?'kept':'recover');now=T('2027-01-02T11:00');
+      r.result={outcome:o,sent_at:iso(now),nov_techs:r.nov_techs,active_techs:a,offered:r.offered,completed:r.completed};
+      log('be','Ops ने नतीजा भेजा: '+({kept:'₹10,000 CSP के',recover:'वापसी (25% हर क्रेडिट से)',lowcount:'10 से कम इंस्टॉल — फ़ैसला बाकी'}[o]));break;
+    case 'credit':var left=AMOUNT-held(),h=Math.min(Math.floor(v*HOLD/100),left);now+=7*864e5;
+      r.recovery=(r.recovery||[]).concat([{date:fmt(now).slice(0,10),credit:v,held:h}]);
+      log('be','₹'+v.toLocaleString('en-IN')+' आए → ₹'+h.toLocaleString('en-IN')+' कटे, ₹'+(v-h).toLocaleString('en-IN')+' वॉलेट में · बाकी ₹'+(left-h).toLocaleString('en-IN'));
+      if(left-h<=0)log('be','वापसी पूरी — CSP को बताया (T8)');break;
+  }
+  show();
+}
+
+/* the phone reports its state + CT events */
+window.addEventListener('message',function(e){var m=e.data||{};
+  if(m.type==='state'){state=m.state;document.getElementById('stl').textContent=state;strip();acts()}
+  if(m.type==='optin'){snap();rec.optin_at=m.at;log('ct','CSP ने फ़ोन में ऑफ़र लिया','CSP_TechCapacity_OptIn');setTimeout(show,500)}
+  if(m.type==='ct'&&m.event.indexOf('OptIn')<0&&m.event.indexOf('Page_Viewed')<0)log('ct',m.event.replace('CSP_TechCapacity_',''),m.event+' '+JSON.stringify({state:m.props.state}));
+});
+
+/* one-click stories */
+var STORIES={
+  happy:['optin','pay','addtech','task',['offer',6],['complete',3],['timeout',4],'decline','5d',['offer',8],['complete',5],['timeout',6],'5d','check','result'],
+  fail2:['optin','pay',['addtech',4],['task',4],['offer',40],['complete',10],['timeout',60],['decline',20],'check','result','credit'],
+  fail1:['optin','pay','addtech',['offer',12],['complete',5],['timeout',8],'ownerwork','check','result'],
+  lapse:['notnow','notnow','deadline'],
+  delay:['optin','late'],
+  low:['optin','pay','addtech','task',['offer',4],['complete',2],['timeout',3],'check','result'],
+  notlisted:[]
+};
+function play(k){
+  reset();
+  if(k==='fail2'){rec.nov_techs=3;rec.techs=[{name:'सुनील',tasks:20},{name:'अमित',tasks:18},{name:'राजू',tasks:15}];names=['दीपक','मोहन','सलीम','करण'];}else names=['रवि','मोहन','दीपक','सलीम'];
+  if(k==='notlisted'){rec={__notlisted:1};log('tm','यह CSP ऑफ़र लिस्ट (37) में नहीं है');show();return}
+  var steps=[];STORIES[k].forEach(function(s){if(typeof s==='string')steps.push([s]);else for(var i=0;i<s[1];i++)steps.push([s[0]])});
+  /* fast-forward silently, then render once per milestone */
+  var i=0,my=RUN;(function next(){if(my!==RUN)return;if(i>=steps.length){show();return}var s=steps[i++];act(s[0],s[0]==='credit'?8000:undefined);setTimeout(next,s[0]==='offer'||s[0]==='complete'||s[0]==='timeout'||s[0]==='decline'||s[0]==='task'||s[0]==='addtech'?30:650)})();
+}
+reset();
+</script></body></html>
