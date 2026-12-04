@@ -90,6 +90,10 @@ body{background:#EFEAF4;color:var(--text)}
 .o-bs{font-size:19px;font-weight:800;margin-top:-6px}
 .o-line{font-size:14.5px;color:#665E75;line-height:1.55}
 .o-duty{display:flex;gap:12px;align-items:center;text-align:left;background:#F4F2F8;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#352D42}
+.o-duty2{width:100%;background:#F4F2F8;border-radius:14px;padding:14px 16px;text-align:left}
+.o-dh{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#352D42;margin-bottom:10px}
+.o-dr{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:#352D42;font-weight:600;padding:8px 0;border-top:1px solid #E8E4F0}
+.o-dn{flex:none;width:22px;height:22px;border-radius:50%;background:#FFE3F3;color:#D9008D;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .o-h{font-size:19px;font-weight:800;text-align:center;margin-bottom:22px;line-height:1.4}
 .o-tr{display:flex;gap:14px}
 .o-trail{display:flex;flex-direction:column;align-items:center;width:40px;flex:none}
@@ -162,11 +166,13 @@ var V=[
  function tr(icon,col,when,main,note,mut){return '<div class="o-tr'+(mut?' mut':'')+'"><div class="o-trail">'+ic(icon,40,mut?'grey':col)+'<span class="o-tl"></span></div><div class="o-tb"><span class="o-when">'+when+'</span><div class="o-tm">'+main+'</div>'+(note?'<div class="o-tn">'+note+'</div>':'')+'</div></div>'}
  return '<div class="o-cover" id="oc'+id+'">'+ic(I.tech,64,'pink')+'<div class="o-ey">टेक्नीशियन सपोर्ट प्रोग्राम</div><div class="o-ct">नया टेक्नीशियन जोड़ने के लिए Wiom की मदद</div><button class="o-cbtn" data-oc="'+id+'">देखें और चुनें</button></div>'+
  '<div class="scr o-main" id="om'+id+'">'+
- '<section class="o-hero"><div class="o-eyd">एक बार की मदद</div>'+ic(I.money,56,'pink')+'<div class="o-big">₹10,000</div><div class="o-bs">जुड़ते ही, वॉलेट में</div><div class="o-line">3 घंटे के अंदर</div>'+
- '<div class="o-duty">'+ic('verified_user',40,'grey')+'<span><b>ज़िम्मेदारी:</b> 31 दिसंबर तक 1 टेक्नीशियन को काम दें और हर 4 नए कनेक्शन में से 1 लगाएँ।</span></div></section>'+
+ '<section class="o-hero"><div class="o-eyd">एक बार की मदद</div>'+ic(I.money,56,'pink')+'<div class="o-big">₹10,000</div><div class="o-bs">जुड़ते ही, वॉलेट में</div>'+
+ '<div class="o-duty2"><div class="o-dh">'+ic('verified_user',32,'grey',1)+'<b>आपकी ज़िम्मेदारी</b></div>'+
+ '<div class="o-dr"><span class="o-dn">1</span><span>31 दिसंबर तक कम से कम 1 टेक्नीशियन को जोड़ें।</span></div>'+
+ '<div class="o-dr"><span class="o-dn">2</span><span>हर 4 नए कनेक्शन में से कम से कम 1 लगाएँ।</span></div></div></section>'+
  '<section><div class="o-h">पूरा सफ़र, एक नज़र में</div>'+
  tr(I.join,'pink','आज','प्रोग्राम से जुड़ें','15 दिसंबर तक ही जुड़ सकते हैं')+
- tr(I.money,'pink','3 घंटे के अंदर','<span class="amt">₹10,000</span> वॉलेट में','')+
+ tr(I.money,'pink','जुड़ते ही','<span class="amt">₹10,000</span> वॉलेट में','')+
  tr(I.tech,'pink','31 दिसंबर तक','2 काम करें','1 टेक्नीशियन को नया कनेक्शन या सर्विस का काम · हर 4 नए कनेक्शन में से 1 लगाएँ')+
  tr(I.cal,'pink','1 जनवरी','चेक','',1)+'</section>'+
  '<section><div class="o-h">1 जनवरी को क्या होगा</div><div class="o-srow"><span class="who">दोनों काम पूरे</span><span class="ms" style="color:#A7A1B2">arrow_forward</span><span class="o-chip g">₹10,000 आपके</span></div>'+
