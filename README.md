@@ -1,25 +1,47 @@
-# Technician Capacity Offer — CSP page
+# Technician Capacity Offer — CSP page + private backend
 
-One per-CSP page for the whole offer lifecycle in `~/Downloads/Technician_Capacity_Offer_PRD.md` (v0.1, 4 Dec 2026).
-Pattern taken from Kamai Kavach (`Vikaswiom/wiom-mbg-kamai-kavach`).
+PRD: `~/Downloads/Technician_Capacity_Offer_PRD.md` (v0.1, 4 Dec 2026). Pattern from Kamai Kavach.
 
-- `index.html?cspId=<id>` reads `data.json`. If the CSP is not in `data.json`, the page shows a neutral "not available" message with no mention of the offer (B1).
-- `index.html?case=<state>` previews a state with sample numbers taken from the PRD's acceptance criteria. Add `&now=2026-12-22T10:00` to pretend it is that IST time.
-- States: offered · optedin · delayed · tracking (+ `tracking2`, `ontrack` previews) · checking · kept · recover · recovered · lowcount · lapsed · notlisted.
+| File | What |
+|---|---|
+| `index.html` | the CSP page, opened from the app banner as `index.html?cspId=<id>[&k=<key>]` |
+| `flow.html` / `gallery.html` | flow simulator / all 13 states (preview only, never write rows) |
+| `backend/Code.gs` | Apps Script on a private Google Sheet: event log, opt-ins, per-CSP data, Ops tabs |
+| `sql/progress.sql` | per-CSP Technicians + counted install tasks from Snowflake |
+| `refresh.py` | Sheet list → SQL via Metabase → uploads the `Data` tab (secrets from the keychain) |
+| `ops/in.wiom.techcap-refresh.plist` | launchd: refresh 6× a day (07:30–21:30 IST) |
+| `data.json` | SAMPLE only, used when no backend is configured |
 
-## data.json, one record per listed CSP (raw inputs only, the page computes everything)
-| field | meaning | source (to build) |
+## How data flows
+```
+banner tap → index.html?cspId=X ──JSONP action=csp──▶ Apps Script ──▶ Sheet: List + Data + OptIns + Payments + Results + Recovery
+           every view/tap ──────── beacon ──────────▶ Apps Script ──▶ Sheet: TechCapacity (one row per event)
+           opt-in ─────────────── JSONP action=optin ▶ Apps Script: on List? before deadline? first time? → OptIns
+refresh.py (launchd) ─ action=list ▶ opted-in CSPs ─▶ Metabase SQL ─▶ POST action=load ▶ Data tab
+```
+Nothing per-CSP is in this public repo. A CSP not on `List` gets a neutral page with no trace of the offer.
+
+## Who writes what
+| Tab | Written by | When |
 |---|---|---|
-| `optin_at` | opt-in time, ISO with +05:30 | CT `CSP_TechCapacity_OptIn` / opt-in store |
-| `paid_at` | wallet credit time | wallet ledger |
-| `nov_techs` | active Technicians in Nov 2026 | TAS install + service tasks, executor ≠ owner/admin |
-| `techs[]` | `{name, tasks}`: Technicians in the counting window, including ones added with 0 tasks | same |
-| `offered`, `completed`, `open`, `declined`, `timed_out` | counted install tasks since opt-in, slot ended < 1 Jan 2027 IST; `open` = accepted, not yet done | INSTALL_EXECUTION_CANDIDATES |
-| `result` | **Ops publishes this after the manual check**: `{outcome: kept\|recover\|lowcount, sent_at, nov_techs, active_techs, offered, completed}` | Ops sheet |
-| `recovery[]` | `{date, credit, held}` for each wallet credit that had a hold-back | wallet ledger |
+| List | Ops / Growth | before launch: cspId, name, tier (C-14) |
+| OptIns | the page (server-checked) | CSP taps opt-in. One row per CSP, deadline enforced server-side |
+| Payments | Payments | after crediting ₹10,000: `paid_at` (watch OptIns, 3 working hours) |
+| Data | refresh.py | 6× a day |
+| Results | Ops | after the 1 Jan check: outcome kept / recover / lowcount + the numbers |
+| Recovery | Payments | each wallet credit with a 25% hold-back: date, credit, held |
+| TechCapacity | the page | every view, state, tick, opt-in, add-Technician tap, scroll, hide/back, leave |
 
-## Rules kept from Kamai Kavach
-- All dates are IST, set explicitly. A UTC cutoff once cost 5.5 h of installs.
-- Thresholds are compared as integers (`done*100 >= offered*25`). Rounding is half-up, so 3/16 shows as 19%.
-- The page never judges the result itself. Recovery appears only once `result` is published (G3).
-- Placeholders marked CLARIFY in the PRD are in `CFG` at the top of the script, and in `OPTIN_URL` / `ADD_TECH_LINK`.
+## Go-live setup (once)
+1. New Google Sheet "Technician Capacity Offer — backend" → Extensions → Apps Script → paste `backend/Code.gs` → run `setup()` (authorise). Copy the REFRESH_KEY from the log.
+2. Deploy → New deployment → Web app · Execute as **Me** · Who has access **Anyone** → copy the `/exec` URL.
+3. Put the URL in `SHEET_URL` at the top of the script in `index.html`, commit, push.
+4. Keychain: `security add-generic-password -s wiom-techcap-exec-url -a vikas -w '<exec url>'` and `security add-generic-password -s wiom-techcap-refresh-key -a vikas -w '<REFRESH_KEY>'`.
+5. Paste the 37 CSPs into `List`. Optional: set Script property `LINK_SALT` and run `printLinks()`, so links need `&k=`.
+6. `python3 -I refresh.py --dry-run`, then `cp ops/in.wiom.techcap-refresh.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/in.wiom.techcap-refresh.plist`.
+7. Probe: `bash ~/.claude/skills/sheet-event-tracking/scripts/probe.sh <exec url>` (ping, writes nothing).
+
+## Definitions in the SQL (verified on prod, 4 Dec 2026)
+- **Counted install task** = `INSTALL_EXECUTION_CANDIDATES` row for the CSP created after opt-in, slot day (confirmed → proposed → slot → created) before 1 Jan 2027 IST.
+- **Completed** = `INSTALLATION_COMPLETED_AT` set. **Declined** = `CURRENT_STATE='DECLINED'`. **Timed out** = `CANCELLED_BY_UPSTREAM` with no `ACCEPTED_AT` (reason `TIMEOUT_P41`). **Open** = `TASK_STATUS='OPEN'`. Customer cancellations count as offered (PRD literal) and are reported as `cust_cancelled`.
+- **Active Technician** = `DBT_CSP.DIM_EXECUTOR.ROLE='TECHNICIAN'` given an install (`EXECUTOR_ID`) or service (`RESTORE_EXECUTION_CANDIDATES.ASSIGNED_TECHNICIAN_ID`) task. Owner / Manager / Manager-plus never count. November = tasks created 1–30 Nov 2026 IST.
