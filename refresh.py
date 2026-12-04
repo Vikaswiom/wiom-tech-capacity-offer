@@ -10,14 +10,15 @@ Secrets come from the macOS keychain, never from this repo (it is public):
   security add-generic-password -s wiom-techcap-refresh-key -a vikas -w <REFRESH_KEY from setup()>
   security add-generic-password -s wiom-techcap-exec-url    -a vikas -w <Apps Script /exec URL>
 
-Only CSPs that have opted in get a progress window (C-08 = opt-in time). Listed CSPs that have not
-opted in get no counts — their page shows the offer, which needs none.
+Every listed CSP gets nov_techs (the page copy says "1" or "1 और" from it). Only opted-in CSPs get
+counts, from the opt-in time (C-08).
 """
 import argparse, datetime as dt, json, os, subprocess, sys, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MB = "https://metabase.wiom.in/api/dataset"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+NEVER = "2099-01-01T00:00:00+05:30"   # window start for CSPs not opted in: no counts, November only
 
 
 def secret(name):
@@ -81,9 +82,14 @@ def main():
     lst = http(url + "?" + urllib.parse.urlencode({"action": "list", "key": key}))
     if not lst.get("ok"):
         sys.exit("sheet list refused: %s" % lst)
-    csps = [(c["cspId"], c["optin_at"]) for c in lst["csps"] if c.get("optin_at")]
+    # every listed CSP gets its November Technician count (the offer copy needs it before opt-in);
+    # only opted-in CSPs get counts, from their opt-in time (C-08)
+    csps = [(c["cspId"], c["optin_at"] or NEVER) for c in lst["csps"]]
     data = build(csps)
-    print("%s · listed %d · opted in %d · rows %d" % (now, len(lst["csps"]), len(csps), len(data)))
+    for c in lst["csps"]:
+        if not c.get("optin_at") and c["cspId"] in data:
+            data[c["cspId"]] = {"nov_techs": data[c["cspId"]]["nov_techs"]}
+    print("%s · listed %d · opted in %d · rows %d" % (now, len(lst["csps"]), sum(1 for c in lst["csps"] if c.get("optin_at")), len(data)))
     if a.dry_run:
         print(json.dumps(data, ensure_ascii=False, indent=1))
         return

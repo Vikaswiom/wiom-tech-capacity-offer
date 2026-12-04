@@ -1,4 +1,4 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>टेक्नीशियन ऑफ़र — Wiom</title>
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>टेक्नीशियन सपोर्ट प्रोग्राम — Wiom</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--maroon:#3f2a44;--pink:#D9008D;--pinkbg:#FFE3F3;--purple:#6D17CE;--purpbg:#F4EBFC;--pill:#EBDDFB;
@@ -74,6 +74,17 @@ html,body{background:var(--screen)}
 .facts .ico{flex:none;width:30px;height:30px;border-radius:9px;background:var(--pinkbg);color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 .facts small{display:block;font-size:12px;color:var(--t2);font-weight:500;margin-top:2px}
 .hl{color:var(--pink);white-space:nowrap}
+.top{background:linear-gradient(160deg,#FFE3F3 0%,#FFF6FB 70%);border:1.5px solid #F6C6E4;border-radius:18px;padding:18px 16px 16px;text-align:center}
+.top .tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--pink);background:#fff;border:1px solid #F6C6E4;border-radius:999px;padding:3px 11px}
+.top .tt{font-size:22px;font-weight:800;line-height:1.35;margin:10px 0 4px;letter-spacing:-.2px}
+.top .tt .big{display:block;font-size:38px;color:var(--pink);letter-spacing:-1.5px;line-height:1.2;margin-top:2px}
+.top .ts{font-size:13.5px;font-weight:600;color:#443D54;line-height:1.55}
+.top .eta{display:inline-flex;gap:6px;align-items:center;margin-top:11px;font-size:12px;font-weight:700;color:#665E75;background:rgba(255,255,255,.75);border-radius:999px;padding:5px 12px}
+.when{display:flex;gap:9px;align-items:flex-start;padding:2px 6px;font-size:12.5px;font-weight:600;color:#443D54;line-height:1.55}
+.when b{color:var(--pink);white-space:nowrap}
+.soft{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px 11px}
+.soft .sh{font-size:12.5px;font-weight:700;color:var(--t2)}
+.soft ul{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--t2);line-height:1.65;font-weight:500}
 .ledger .r{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #F3EFF6;font-size:12.5px;font-weight:600}
 .ledger .r:first-child{border-top:0}
 .ledger .r .d{color:var(--t2)}.ledger .r .m{font-weight:800;white-space:nowrap}
@@ -86,7 +97,7 @@ html,body{background:var(--screen)}
 .demo{background:#2a2130;color:#fff;font-size:11px;font-weight:700;text-align:center;padding:5px}
 </style></head><body><div class="wrap">
 <div class="demo" id="demo" hidden></div>
-<div class="hdr"><span class="t" id="ttl">टेक्नीशियन ऑफ़र</span></div>
+<div class="hdr"><span class="t" id="ttl">टेक्नीशियन सपोर्ट प्रोग्राम</span></div>
 <div class="subhdr"><span id="sl">&nbsp;</span><span id="sr">&nbsp;</span></div>
 <div class="body" id="body"><div class="card"><div class="k">लोड हो रहा है…</div></div></div>
 <div class="toast" id="toast"></div>
@@ -297,7 +308,8 @@ function route(r,now){
 /* ── built-in previews (?case=) — numbers are the PRD's own acceptance criteria ── */
 var T=function(n,t){return {name:n,tasks:t}};
 var CASES={
-  offered  :{now:'2026-12-08T10:30',r:{}},
+  offered  :{now:'2026-12-08T10:30',r:{nov_techs:0}},
+  offered2 :{now:'2026-12-08T10:30',r:{nov_techs:3}},
   optedin  :{now:'2026-12-09T11:05',r:{optin_at:'2026-12-09T11:00:00+05:30'}},
   delayed  :{now:'2026-12-09T14:20',r:{optin_at:'2026-12-09T11:00:00+05:30'}},
   tracking :{now:'2026-12-22T10:00',r:{optin_at:'2026-12-09T11:00:00+05:30',paid_at:'2026-12-09T13:10:00+05:30',nov_techs:0,techs:[T('रवि',0)],offered:16,completed:3,open:8,declined:1,timed_out:4}},
@@ -330,23 +342,36 @@ function hasBridge(){return !!((window.CleverTap&&window.CleverTap.pushEvent)||(
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.className='toast show';setTimeout(function(){t.className='toast'},4200)}
 
 /* ── shared blocks ── */
-function factsBlock(){
+function techLine(nov){
+  /* Tier 1 (no Technician in November) adds 1; Tier 2 needs 1 more than November. Unknown → neutral. */
+  if(nov===0)return {t:'कम से कम <span class="hl">1 टेक्नीशियन</span> जोड़ें, जो काम करे',
+    s:'प्रोग्राम से जुड़ने के बाद उसे कम से कम 1 नए कनेक्शन या सर्विस का काम दें। आप या एडमिन खुद काम करें, तो वह नहीं गिना जाएगा।'};
+  if(nov>0)return {t:'कम से कम <span class="hl">1 और</span> टेक्नीशियन जोड़ें, जो काम करे',
+    s:'नवंबर में आपके '+nov+' टेक्नीशियन को काम मिला था। प्रोग्राम से जुड़ने के बाद कम से कम '+(nov+CFG.MORE_TECHS)+' टेक्नीशियन को नए कनेक्शन या सर्विस का काम दें। आप या एडमिन खुद काम करें, तो वह नहीं गिना जाएगा।'};
+  return {t:'कम से कम <span class="hl">1 नया</span> टेक्नीशियन जोड़ें, जो काम करे',
+    s:'प्रोग्राम से जुड़ने के बाद उसे कम से कम 1 नए कनेक्शन या सर्विस का काम दें। आप या एडमिन खुद काम करें, तो वह नहीं गिना जाएगा।'};
+}
+function factsBlock(nov){
+  var t=techLine(nov);
   return '<div class="card facts">'+
-   '<div class="k" style="margin-bottom:8px">₹'+CFG.AMOUNT.toLocaleString('en-IN')+' रखने के लिए दोनों शर्तें पूरी करें</div>'+
-   '<div class="row"><span class="ico">1</span><span>कम से कम <span class="hl">'+CFG.MORE_TECHS+' और</span> टेक्नीशियन जोड़ें, जो काम करे<small>नवंबर से '+CFG.MORE_TECHS+' ज़्यादा टेक्नीशियन को इंस्टॉल या सर्विस का काम मिलना चाहिए। आप या एडमिन खुद काम करें, तो वह नहीं गिना जाएगा।</small></span></div>'+
-   '<div class="row"><span class="ico">2</span><span>Wiom जितने इंस्टॉल दे, उनमें से कम से कम <span class="hl">'+CFG.RATE_PCT+'%</span> पूरे करें<small>जैसे 24 इंस्टॉल मिले, तो कम से कम 6 पूरे करें। जो इंस्टॉल आपने नहीं लिए, मना किए या लेकर पूरे नहीं किए, वे भी गिने जाएँगे।</small></span></div>'+
-   '<div class="row"><span class="ico">📅</span><span>चेक <span class="hl">'+dateHi(ms(CFG.CHECK),1)+'</span> को होगा<small>ऑफ़र लेने के बाद से 31 दिसंबर तक के इंस्टॉल गिने जाएँगे।</small></span></div>'+
-  '</div>';
+   '<div class="k" style="margin-bottom:8px">'+rs(CFG.AMOUNT)+' रखने के लिए ये 2 काम करें</div>'+
+   '<div class="row"><span class="ico">1</span><span>'+t.t+'<small>'+t.s+'</small></span></div>'+
+   '<div class="row"><span class="ico">2</span><span>Wiom जितने नए कनेक्शन भेजे, उनमें से कम से कम <span class="hl">'+CFG.RATE_PCT+'%</span> लगाएँ<small>जैसे 24 नए कनेक्शन मिले, तो कम से कम 6 लगाएँ। जो कनेक्शन आपने नहीं लिए, मना किए या लेकर नहीं लगाए, वे भी गिने जाएँगे। सर्विस का काम इसमें नहीं गिना जाता।</small></span></div>'+
+  '</div>'+
+  '<div class="when"><span class="wi">📅</span><span>चेक <b>'+dateHi(ms(CFG.CHECK),1)+'</b> को होगा · प्रोग्राम से जुड़ने से 31 दिसंबर तक का काम गिना जाएगा</span></div>';
 }
 function holdBlock(){
-  return '<div class="act"><div class="h">⚠️ कोई एक शर्त भी पूरी नहीं हुई तो</div><div class="s">₹'+CFG.AMOUNT.toLocaleString('en-IN')+' वापस लिए जाएँगे: आगे आपके वॉलेट में आने वाली हर रकम का <b>'+CFG.HOLD_PCT+'%</b> कटेगा, जब तक पूरे ₹'+CFG.AMOUNT.toLocaleString('en-IN')+' वापस न हो जाएँ। कटौती नतीजा बताने के बाद ही शुरू होगी।</div></div>';
+  return '<div class="soft"><div class="sh">अगर इनमें से कोई एक काम पूरा नहीं हुआ</div><ul>'+
+    '<li>'+rs(CFG.AMOUNT)+' वापस लिए जाएँगे</li>'+
+    '<li>आगे वॉलेट में आने वाली हर रकम का '+CFG.HOLD_PCT+'% कटेगा, जब तक पूरे '+rs(CFG.AMOUNT)+' वापस न हो जाएँ</li>'+
+    '<li>कटौती नतीजा बताने के बाद ही शुरू होगी</li></ul></div>';
 }
-var SAFE='<div class="note"><span class="i">🛡</span><span>इस ऑफ़र से आपको मिलने वाले काम पर कोई असर नहीं पड़ता।</span></div>';
+var SAFE='<div class="note"><span class="i">🛡</span><span>इस प्रोग्राम से आपको मिलने वाले काम पर कोई असर नहीं पड़ता।</span></div>';
 
 function cond1Card(c,final){
   var cls=c.c1?'ok':'no';
   var h='<div class="card"><div class="chead"><span class="cno">शर्त 1 · टेक्नीशियन</span><span class="st '+cls+'">'+(c.c1?'✓ पूरी':(final?'पूरी नहीं हुई':'अभी बाकी'))+'</span></div>'+
-    '<div class="ct">नवंबर से कम से कम '+CFG.MORE_TECHS+' ज़्यादा टेक्नीशियन, जिन्हें काम मिला हो</div>'+
+    '<div class="ct">'+(c.nov===0?'कम से कम '+CFG.MORE_TECHS+' टेक्नीशियन, जिसे नए कनेक्शन या सर्विस का काम मिला हो':'नवंबर से कम से कम '+CFG.MORE_TECHS+' ज़्यादा टेक्नीशियन, जिन्हें नए कनेक्शन या सर्विस का काम मिला हो')+'</div>'+
     '<div class="tc" style="margin-top:10px"><div class="box"><div class="n">'+c.nov+'</div><div class="l">नवंबर में</div></div><span class="arr">→</span>'+
     '<div class="box"><div class="n" style="color:'+(c.c1?'var(--green)':'var(--amber)')+'">'+c.active+'</div><div class="l">'+(final?'चेक पर':'अभी')+'</div></div><span class="arr">/</span>'+
     '<div class="box"><div class="n">'+c.needT+'</div><div class="l">चाहिए</div></div></div>';
@@ -359,7 +384,7 @@ function cond1Card(c,final){
   if(!final){
     var pend=0;for(var j=0;j<c.techs.length;j++)if(!(+c.techs[j].tasks>0))pend++;
     h+='<div class="ln" style="margin-top:9px">'+(c.c1?'बढ़िया — यह शर्त पूरी है। चेक तक टेक्नीशियन को काम देते रहें।':
-       (pend?'नया टेक्नीशियन तभी गिना जाएगा जब उसे कम से कम 1 इंस्टॉल या सर्विस का काम मिले।':'अभी '+(c.needT-c.active)+' और टेक्नीशियन चाहिए जिसे काम मिला हो।'))+
+       (pend?'नया टेक्नीशियन तभी गिना जाएगा जब उसे कम से कम 1 नए कनेक्शन या सर्विस का काम मिले।':'अभी '+(c.needT-c.active)+' और टेक्नीशियन चाहिए जिसे काम मिला हो।'))+
        ' आप या एडमिन खुद काम करें, तो वह नहीं गिना जाता।</div>';
     if(!c.c1)h+='<a class="btn sec" id="addtech" href="'+(ADD_TECH_LINK||'#')+'">ऐप में टेक्नीशियन जोड़ें</a>';
   }
@@ -367,16 +392,16 @@ function cond1Card(c,final){
 }
 function cond2Card(c,final){
   var idle=c.off===0,cls=idle?'c-idle':(c.c2?'c-green':'c-amber');
-  var h='<div class="card '+cls+'"><div class="chead"><span class="cno">शर्त 2 · इंस्टॉल</span><span class="st '+(c.c2?'ok':'no')+'">'+(c.c2?'✓ पूरी':(final?'पूरी नहीं हुई':'अभी बाकी'))+'</span></div>'+
+  var h='<div class="card '+cls+'"><div class="chead"><span class="cno">शर्त 2 · नए कनेक्शन</span><span class="st '+(c.c2?'ok':'no')+'">'+(c.c2?'✓ पूरी':(final?'पूरी नहीं हुई':'अभी बाकी'))+'</span></div>'+
     '<div class="big"><span class="v">'+(idle?'—':c.pct+'%')+'</span><span class="g">/ '+CFG.RATE_PCT+'% या ज़्यादा चाहिए</span></div>'+
     '<div class="bar"><div class="fill" style="width:'+Math.min(100,c.pct)+'%"></div><div class="mk" style="left:'+CFG.RATE_PCT+'%"></div></div>';
-  if(idle){h+='<div class="need" style="color:var(--t2)">अभी कोई इंस्टॉल नहीं मिला</div><div class="ln">गिनती पहले इंस्टॉल से शुरू होगी — जो आए, उसे समय पर पूरा करें।</div>';}
+  if(idle){h+='<div class="need" style="color:var(--t2)">अभी कोई नया कनेक्शन नहीं मिला</div><div class="ln">गिनती पहले कनेक्शन से शुरू होगी — जो आए, उसे समय पर लगाएँ।</div>';}
   else{
-    h+='<div class="need">'+(c.c2?'✓ '+CFG.RATE_PCT+'% पार':(final?c.done+' पूरे — '+(c.done+c.moreC)+' चाहिए थे':(c.moreC+' और इंस्टॉल पूरे करें — '+CFG.RATE_PCT+'% के लिए')))+'</div>'+
-       '<div class="ln">'+c.off+' मिले · '+c.done+' पूरे = '+c.pct+'%'+(final?'':' · हर नया इंस्टॉल मिलने पर ज़रूरत बढ़ती है — हर 4 में से 1 पूरा करें')+'</div>';
-    if(!final)h+='<div class="chips"><div class="chip ok"><div class="n">'+c.done+'</div><div class="l">पूरे हुए</div></div>'+
-      '<div class="chip op"><div class="n">'+c.open+'</div><div class="l">लिए, अभी चालू</div></div>'+
-      '<div class="chip ms"><div class="n">'+c.missed+'</div><div class="l">छूटे<br>(मना / समय निकला / अधूरे)</div></div></div>';
+    h+='<div class="need">'+(c.c2?'✓ '+CFG.RATE_PCT+'% पार':(final?c.done+' लगे — '+(c.done+c.moreC)+' चाहिए थे':(c.moreC+' और कनेक्शन लगाएँ — '+CFG.RATE_PCT+'% के लिए')))+'</div>'+
+       '<div class="ln">'+c.off+' मिले · '+c.done+' लगे = '+c.pct+'%'+(final?'':' · हर नया कनेक्शन मिलने पर ज़रूरत बढ़ती है — हर 4 में से 1 लगाएँ')+'</div>';
+    if(!final)h+='<div class="chips"><div class="chip ok"><div class="n">'+c.done+'</div><div class="l">लगे</div></div>'+
+      '<div class="chip op"><div class="n">'+c.open+'</div><div class="l">अभी चालू</div></div>'+
+      '<div class="chip ms"><div class="n">'+c.missed+'</div><div class="l">छूटे<br>(मना / समय निकला / नहीं लगे)</div></div></div>';
   }
   return h+'</div>';
 }
@@ -387,7 +412,7 @@ function resultRows(R,low){
   var pct=c.off>0?Math.floor((200*c.done+c.off)/(2*c.off)):0,needC=Math.floor((c.off*CFG.RATE_PCT+99)/100);
   return {ok1:ok1,ok2:ok2,html:
    '<div class="card"><div class="res"><div><div class="rt">शर्त 1 · टेक्नीशियन</div><div class="rs">नवंबर '+c.nov+' → चेक पर '+c.active+' (चाहिए '+need+')</div></div><span class="st '+(ok1?'ok':'bad')+'">'+(ok1?'✓ पूरी':'✗ नहीं')+'</span></div>'+
-   '<div class="res"><div><div class="rt">शर्त 2 · इंस्टॉल</div><div class="rs">'+c.off+' मिले · '+c.done+' पूरे = '+pct+'% (चाहिए '+needC+')</div></div>'+(low?'<span class="st no">फ़ैसला बाकी</span>':'<span class="st '+(ok2?'ok':'bad')+'">'+(ok2?'✓ पूरी':'✗ नहीं')+'</span>')+'</div></div>'};
+   '<div class="res"><div><div class="rt">शर्त 2 · नए कनेक्शन</div><div class="rs">'+c.off+' मिले · '+c.done+' लगे = '+pct+'% (चाहिए '+needC+')</div></div>'+(low?'<span class="st no">फ़ैसला बाकी</span>':'<span class="st '+(ok2?'ok':'bad')+'">'+(ok2?'✓ पूरी':'✗ नहीं')+'</span>')+'</div></div>'};
 }
 function ledgerCard(c){
   var pct=Math.min(100,Math.round(100*c.held/CFG.AMOUNT));
@@ -400,7 +425,7 @@ function ledgerCard(c){
       h+='<div class="r"><span class="d">'+dateHi(ms(e.date+'T12:00:00+05:30'))+' · '+rs(e.credit)+' आए</span><span class="m">−'+rs(e.held)+' · '+rs((+e.credit||0)-(+e.held||0))+' वॉलेट में</span></div>';}
     h+='</div>';
   } else h+='<div class="ln">अगली बार वॉलेट में पैसे आने पर पहली कटौती होगी।</div>';
-  return h+'<div class="ln" style="margin-top:8px">वॉलेट हिस्ट्री में हर कटौती "टेक्नीशियन ऑफ़र" नाम से दिखेगी।</div></div>';
+  return h+'<div class="ln" style="margin-top:8px">वॉलेट हिस्ट्री में हर कटौती "टेक्नीशियन सपोर्ट प्रोग्राम" नाम से दिखेगी।</div></div>';
 }
 
 /* ── one renderer per state ── */
@@ -412,36 +437,38 @@ function render(r,now){
     B='<div class="hero n"><div class="hh">यह पेज अभी उपलब्ध नहीं है</div><div class="hs" style="color:var(--t2)">ऐप के होम पेज पर वापस जाएँ।</div></div>';
   }
   else if(st==='offered'){
-    L='ऑफ़र '+dateHi(ms(CFG.DEADLINE))+' तक';Rt=Math.max(0,Math.round((dayKey(ms(CFG.DEADLINE))-dayKey(now))/864e5))+' दिन बाकी';
-    B='<div class="card"><div class="k">नया टेक्नीशियन जोड़ने के लिए Wiom से</div><div class="amt" style="color:var(--pink)">'+rs(CFG.AMOUNT)+' <small>एक बार</small></div>'+
-      '<div class="ln">ऑफ़र लेने पर पैसे <b>'+CFG.PAY_HOURS+' वर्किंग घंटे</b> में सीधे आपके वॉलेट में आएँगे।</div></div>'+
-      factsBlock()+holdBlock()+SAFE+
-      '<div class="card"><div class="ln" style="margin:0;text-align:center">ऑफ़र <b class="hl">'+dateHi(ms(CFG.DEADLINE),1)+'</b> तक ही ले सकते हैं</div>'+
-      '<label class="chk"><input type="checkbox" id="agree"><span>मैंने ऊपर लिखी सभी शर्तें पढ़ ली हैं</span></label>'+
-      '<a class="btn off" id="optin" href="#" aria-disabled="true">'+rs(CFG.AMOUNT)+' का ऑफ़र लें</a></div>';
+    L='जुड़ने की आख़िरी तारीख '+dateHi(ms(CFG.DEADLINE));Rt=Math.max(0,Math.round((dayKey(ms(CFG.DEADLINE))-dayKey(now))/864e5))+' दिन बाकी';
+    B='<div class="top"><span class="tag">टेक्नीशियन सपोर्ट प्रोग्राम</span>'+
+      '<div class="tt">प्रोग्राम से जुड़ें और Wiom से पाएँ<span class="big">'+rs(CFG.AMOUNT)+'</span></div>'+
+      '<div class="ts">नया टेक्नीशियन जोड़ने के लिए एक बार की मदद — बस नीचे लिखे 2 काम करने का वादा करें।</div>'+
+      '<span class="eta">⏱ जुड़ने के '+CFG.PAY_HOURS+' वर्किंग घंटे के अंदर पैसे वॉलेट में</span></div>'+
+      factsBlock(r.nov_techs===undefined?undefined:+r.nov_techs)+holdBlock()+SAFE+
+      '<div class="card"><div class="ln" style="margin:0;text-align:center">प्रोग्राम से <b class="hl">'+dateHi(ms(CFG.DEADLINE),1)+'</b> तक ही जुड़ सकते हैं</div>'+
+      '<label class="chk"><input type="checkbox" id="agree"><span>मैंने दोनों काम पढ़ लिए हैं — मुझे मंज़ूर है</span></label>'+
+      '<a class="btn off" id="optin" href="#" aria-disabled="true">प्रोग्राम से जुड़ें · '+rs(CFG.AMOUNT)+' पाएँ</a></div>';
   }
   else if(st==='lapsed'){
-    L='ऑफ़र बंद';
-    B='<div class="hero p"><div class="hh">यह ऑफ़र '+dateHi(ms(CFG.DEADLINE),1)+' को बंद हो गया</div><div class="hs">अब इसे नहीं लिया जा सकता। आपके काम और भुगतान पहले की तरह चलते रहेंगे।</div></div>';
+    L='प्रोग्राम बंद';
+    B='<div class="hero p"><div class="hh">प्रोग्राम से जुड़ने की आख़िरी तारीख '+dateHi(ms(CFG.DEADLINE),1)+' थी</div><div class="hs">अब इससे नहीं जुड़ सकते। आपके काम और भुगतान पहले की तरह चलते रहेंगे।</div></div>';
   }
   else if(st==='optedin'||st==='delayed'){
     var due=addWorkHours(ms(r.optin_at),CFG.PAY_HOURS);
-    L='ऑफ़र लिया · '+dateHi(ms(r.optin_at))+' '+timeHi(ms(r.optin_at));Rt='चेक में '+dl+' दिन';
+    L='प्रोग्राम से जुड़े · '+dateHi(ms(r.optin_at))+' '+timeHi(ms(r.optin_at));Rt='चेक में '+dl+' दिन';
     B=(st==='optedin'
-      ?'<div class="hero g"><div class="hh">आपने ऑफ़र ले लिया है ✓</div><div class="hs">'+rs(CFG.AMOUNT)+' आपके Wiom वॉलेट में <b>'+whenHi(due,now)+'</b> तक आ जाएँगे।</div></div>'
+      ?'<div class="hero g"><div class="hh">आप प्रोग्राम से जुड़ गए हैं ✓</div><div class="hs">'+rs(CFG.AMOUNT)+' आपके Wiom वॉलेट में <b>'+whenHi(due,now)+'</b> तक आ जाएँगे।</div></div>'
       :'<div class="hero a"><div class="hh">पैसे आने में देर हो रही है</div><div class="hs">'+rs(CFG.AMOUNT)+' '+whenHi(due,now)+' तक आने थे। Wiom टीम को इसकी जानकारी है और वह इसे देख रही है।</div></div>')+
-      '<div class="act"><div class="h">👷 अब नया टेक्नीशियन जोड़ें</div><div class="s">टेक्नीशियन तभी गिना जाएगा जब उसे कम से कम 1 इंस्टॉल या सर्विस का काम मिले।</div></div>'+
-      factsBlock()+holdBlock();
+      '<div class="act"><div class="h">👷 अब नया टेक्नीशियन जोड़ें</div><div class="s">टेक्नीशियन तभी गिना जाएगा जब उसे कम से कम 1 नए कनेक्शन या सर्विस का काम मिले।</div></div>'+
+      factsBlock(r.nov_techs===undefined?undefined:+r.nov_techs)+holdBlock();
   }
   else if(st==='tracking'){
     L='चेक '+dateHi(ms(CFG.CHECK),1);Rt=dl+' दिन बाकी';
     var both=c.c1&&c.c2,n=(c.c1?0:1)+(c.c2?0:1);
     B='<div class="hero '+(both?'g':'a')+'"><div class="hh">'+(both?'आज की गिनती पर दोनों शर्तें पूरी हैं ✓':(n===2?'दोनों शर्तें अभी बाकी हैं':'एक शर्त अभी बाकी है'))+'</div>'+
-      '<div class="hs">चेक '+dateHi(ms(CFG.CHECK),1)+' को है — '+dl+' दिन बचे हैं।'+(both?' नए इंस्टॉल आने पर % बदल सकता है, पूरे करते रहें।':' अभी समय है।')+'</div></div>'+
+      '<div class="hs">चेक '+dateHi(ms(CFG.CHECK),1)+' को है — '+dl+' दिन बचे हैं।'+(both?' नए कनेक्शन आने पर % बदल सकता है, लगाते रहें।':' अभी समय है।')+'</div></div>'+
       cond1Card(c,false)+cond2Card(c,false)+
-      (c.open?'<div class="act"><div class="h">🔥 '+c.open+' इंस्टॉल अभी चालू हैं</div><div class="s">इन्हें समय पर पूरा करें — हर पूरा इंस्टॉल आपका % बढ़ाता है।</div></div>':'')+
+      (c.open?'<div class="act"><div class="h">🔥 '+c.open+' नए कनेक्शन अभी चालू हैं</div><div class="s">इन्हें समय पर लगाएँ — हर लगा कनेक्शन आपका % बढ़ाता है।</div></div>':'')+
       '<div class="card"><div class="k">मिले पैसे</div><div class="amt">'+rs(CFG.AMOUNT)+' <small>'+dateHi(ms(r.paid_at))+' को वॉलेट में आए</small></div></div>'+
-      '<div class="prot"><div class="ph">📋 चेक के नियम</div><div class="li">· सिर्फ़ वही इंस्टॉल गिने जाएँगे जिनका स्लॉट <b>31 दिसंबर</b> तक खत्म हो गया<br>· कोई एक शर्त पूरी नहीं हुई तो '+rs(CFG.AMOUNT)+' वापस, हर वॉलेट रकम का <b>'+CFG.HOLD_PCT+'%</b> कटकर<br>· इस ऑफ़र से मिलने वाले काम पर कोई असर नहीं</div></div>';
+      '<div class="prot"><div class="ph">📋 चेक के नियम</div><div class="li">· सिर्फ़ वही नए कनेक्शन गिने जाएँगे जिनका स्लॉट <b>31 दिसंबर</b> तक खत्म हो गया<br>· कोई एक शर्त पूरी नहीं हुई तो '+rs(CFG.AMOUNT)+' वापस, हर वॉलेट रकम का <b>'+CFG.HOLD_PCT+'%</b> कटकर<br>· इस प्रोग्राम से मिलने वाले काम पर कोई असर नहीं</div></div>';
   }
   else if(st==='checking'){
     L='चेक चल रहा है';Rt='नतीजा '+CFG.RESULT_DAYS+' वर्किंग दिन में';
@@ -452,7 +479,7 @@ function render(r,now){
     L='नतीजा · '+dateHi(ms(r.result.sent_at));
     var R=resultRows(r.result);
     B='<div class="hero g"><div class="hh">'+rs(CFG.AMOUNT)+' आपके हैं 🎉</div><div class="hs">आपने दोनों शर्तें पूरी कीं। कुछ वापस नहीं लिया जाएगा।</div></div>'+R.html+
-      '<div class="note"><span class="i">👷</span><span>अपने टेक्नीशियन को काम देते रहें — ज़्यादा पूरे इंस्टॉल, ज़्यादा कमाई।</span></div>';
+      '<div class="note"><span class="i">👷</span><span>अपने टेक्नीशियन को काम देते रहें — ज़्यादा कनेक्शन, ज़्यादा कमाई।</span></div>';
   }
   else if(st==='recover'||st==='recovered'){
     L='नतीजा · '+dateHi(ms(r.result.sent_at));Rt=st==='recover'?rs(c.left)+' बाकी':'हिसाब पूरा';
@@ -465,7 +492,7 @@ function render(r,now){
   else if(st==='lowcount'){
     L='नतीजा · '+dateHi(ms(r.result.sent_at));
     var R3=resultRows(r.result,1);
-    B='<div class="hero p"><div class="hh">आपको '+CFG.MIN_TASKS+' से कम इंस्टॉल मिले</div><div class="hs">चेक तक आपको '+(+r.result.offered||0)+' इंस्टॉल मिले, जो कम से कम '+CFG.MIN_TASKS+' से कम है। इसलिए शर्त 2 का फ़ैसला अलग से होगा — Wiom टीम आपको बताएगी।</div></div>'+R3.html;
+    B='<div class="hero p"><div class="hh">आपको '+CFG.MIN_TASKS+' से कम नए कनेक्शन मिले</div><div class="hs">चेक तक आपको '+(+r.result.offered||0)+' नए कनेक्शन मिले, जो कम से कम '+CFG.MIN_TASKS+' से कम है। इसलिए शर्त 2 का फ़ैसला अलग से होगा — Wiom टीम आपको बताएगी।</div></div>'+R3.html;
     /* CLARIFY (PRD R7): judge anyway / extend window / recover — copy must change once decided */
   }
   document.getElementById('sl').innerHTML=L||'&nbsp;';
@@ -487,14 +514,14 @@ function wire(st,r,now){
       e.preventDefault();
       if(!ag.checked||busy)return;
       if(PREVIEW){busy=1;track('OptIn',{source:'page',offer_amount:CFG.AMOUNT,terms_version:'v0.1'},1);r.optin_at=new Date(now).toISOString();try{if(window.parent!==window)window.parent.postMessage({type:'optin',at:r.optin_at},'*')}catch(x){}render(r,now);return}
-      if(!SHEET_OK||!CSP){toast('ऑफ़र अभी दर्ज नहीं हो पाया। Wiom ऐप में खोलकर दोबारा कोशिश करें।');track('OptIn_Failed',{reason:'no_backend'});return}
+      if(!SHEET_OK||!CSP){toast('अभी प्रोग्राम से नहीं जुड़ पाए। Wiom ऐप में खोलकर दोबारा कोशिश करें।');track('OptIn_Failed',{reason:'no_backend'});return}
       busy=1;ob.className='btn off';ob.textContent='दर्ज हो रहा है…';
       track('OptIn',{source:'page',offer_amount:CFG.AMOUNT,terms_version:'v0.1'},1);
       jsonp({action:'optin',cspId:CSP,k:LINK_K,oid:SHEET_OID},function(res){
         if(res&&res.ok){r.optin_at=res.optin_at;sheet('optin_ok',res.dup?'dup':'new');render(r,ms(res.optin_at)>now?ms(res.optin_at):now);return}
         var why=(res&&res.reason)||'network';track('OptIn_Failed',{reason:why});
         if(why==='closed'){render(r,ms(CFG.DEADLINE)+60000);return}
-        busy=0;ob.className='btn';ob.textContent=rs(CFG.AMOUNT)+' का ऑफ़र लें';toast('ऑफ़र अभी दर्ज नहीं हो पाया। नेट चेक करके दोबारा दबाएँ।');
+        busy=0;ob.className='btn';ob.textContent='प्रोग्राम से जुड़ें · '+rs(CFG.AMOUNT)+' पाएँ';toast('अभी प्रोग्राम से नहीं जुड़ पाए। नेट चेक करके दोबारा दबाएँ।');
       });
     });
   }
