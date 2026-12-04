@@ -95,6 +95,45 @@ html,body{background:var(--screen)}
 .toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:398px;margin:0 auto;background:#2D2539;color:#FAF9FC;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.5;opacity:0;transform:translateY(12px);transition:all .25s;pointer-events:none;z-index:40}
 .toast.show{opacity:1;transform:none}
 .demo{background:#2a2130;color:#fff;font-size:11px;font-weight:700;text-align:center;padding:5px}
+.v-hero{background:linear-gradient(160deg,#E2109A 0%,#A8006E 100%);color:#fff;border-radius:20px;padding:18px 16px 16px;text-align:center;box-shadow:0 10px 24px rgba(217,0,141,.22)}
+.v-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.2px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px}
+.v-hk{font-size:14px;font-weight:600;margin-top:12px;opacity:.92}
+.v-amt{font-size:46px;font-weight:800;letter-spacing:-2px;line-height:1.1;margin:2px 0 4px}
+.v-hs{font-size:13.5px;font-weight:600;line-height:1.5;opacity:.92}
+.v-eta{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px}
+.v-sec{display:flex;align-items:center;gap:8px;margin:20px 2px 9px;font-size:15.5px;font-weight:800;color:#181022;line-height:1.4}
+.v-sn{flex:none;font-size:11px;font-weight:800;color:#6D17CE;background:#EBDDFB;border-radius:999px;padding:3px 10px}
+.v-task{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #ECE6F1;border-radius:15px;padding:14px 13px;margin-bottom:8px;text-align:left}
+.v-num{flex:none;width:32px;height:32px;border-radius:50%;background:#FFE3F3;color:#D9008D;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.v-tt{font-size:15.5px;font-weight:800;line-height:1.45;color:#181022}
+.v-tt .hl{color:#D9008D;white-space:nowrap}
+.v-ts{font-size:13px;font-weight:500;color:#665E75;line-height:1.5;margin-top:4px}
+.v-ex{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12.5px;font-weight:700;color:#443D54}
+.v-dots{display:flex;gap:4px;flex:none}
+.v-dots i{display:block;width:16px;height:16px;border-radius:5px;background:#ECE6F1}
+.v-dots i.on{background:#D9008D}
+.v-outs{display:flex;gap:8px}
+.v-out{flex:1;border-radius:15px;padding:12px;text-align:left}
+.v-out.ok{background:#E6F6EE;border:1px solid #BFE6CF}
+.v-out.no{background:#fff;border:1px solid #ECE6F1}
+.v-oi{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-bottom:7px}
+.v-out.ok .v-oi{background:#008043;color:#fff}
+.v-out.no .v-oi{background:#EEEAF2;color:#665E75}
+.v-ot{font-size:14px;font-weight:800;line-height:1.4}
+.v-out.ok .v-ot{color:#0B4D2C}
+.v-out.no .v-ot{color:#443D54}
+.v-os{font-size:12.5px;font-weight:500;line-height:1.5;margin-top:3px;color:#443D54}
+.v-out.no .v-os{color:#665E75}
+.v-rules{margin:16px 4px 0;padding-top:12px;border-top:1px dashed #DED8EA;text-align:left}
+.v-rh{font-size:12.5px;font-weight:800;color:#665E75}
+.v-rules ul{margin:6px 0 0 17px;padding:0;font-size:12.5px;font-weight:500;color:#665E75;line-height:1.7}
+.v-dl{text-align:center;font-size:13px;font-weight:700;color:#443D54;margin:16px 0 4px}
+.v-dl .hl{color:#D9008D;white-space:nowrap}
+.v-sec.first{margin-top:4px}
+.v-hero.g{background:linear-gradient(160deg,#0B9A55 0%,#00703A 100%);box-shadow:0 10px 24px rgba(0,128,67,.2)}
+.v-hero.a{background:linear-gradient(160deg,#C26A08 0%,#9A5200 100%);box-shadow:none}
+.v-hero .v-ck{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin:0 auto 8px}
+.v-hero .v-ht{font-size:21px;font-weight:800;line-height:1.35}
 </style></head><body><div class="wrap">
 <div class="demo" id="demo" hidden></div>
 <div class="hdr"><span class="t" id="ttl">टेक्नीशियन सपोर्ट प्रोग्राम</span></div>
@@ -310,8 +349,8 @@ var T=function(n,t){return {name:n,tasks:t}};
 var CASES={
   offered  :{now:'2026-12-08T10:30',r:{nov_techs:0}},
   offered2 :{now:'2026-12-08T10:30',r:{nov_techs:3}},
-  optedin  :{now:'2026-12-09T11:05',r:{optin_at:'2026-12-09T11:00:00+05:30'}},
-  delayed  :{now:'2026-12-09T14:20',r:{optin_at:'2026-12-09T11:00:00+05:30'}},
+  optedin  :{now:'2026-12-09T11:05',r:{nov_techs:0,optin_at:'2026-12-09T11:00:00+05:30'}},
+  delayed  :{now:'2026-12-09T14:20',r:{nov_techs:0,optin_at:'2026-12-09T11:00:00+05:30'}},
   tracking :{now:'2026-12-22T10:00',r:{optin_at:'2026-12-09T11:00:00+05:30',paid_at:'2026-12-09T13:10:00+05:30',nov_techs:0,techs:[T('रवि',0)],offered:16,completed:3,open:8,declined:1,timed_out:4}},
   tracking2:{now:'2026-12-20T10:00',r:{optin_at:'2026-12-10T12:00:00+05:30',paid_at:'2026-12-10T14:00:00+05:30',nov_techs:3,techs:[T('सुनील',9),T('अमित',7),T('राजू',5)],offered:48,completed:14,open:10,declined:6,timed_out:18}},
   ontrack  :{now:'2026-12-28T10:00',r:{optin_at:'2026-12-09T11:00:00+05:30',paid_at:'2026-12-09T13:10:00+05:30',nov_techs:0,techs:[T('रवि',6)],offered:24,completed:7,open:3,declined:2,timed_out:12}},
@@ -342,31 +381,33 @@ function hasBridge(){return !!((window.CleverTap&&window.CleverTap.pushEvent)||(
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.className='toast show';setTimeout(function(){t.className='toast'},4200)}
 
 /* ── shared blocks ── */
-function techLine(nov){
-  /* Tier 1 (no Technician in November) adds 1; Tier 2 needs 1 more than November. Unknown → neutral. */
-  if(nov===0)return {t:'कम से कम <span class="hl">1 टेक्नीशियन</span> जोड़ें, जो काम करे',
-    s:'प्रोग्राम से जुड़ने के बाद उसे कम से कम 1 नए कनेक्शन या सर्विस का काम दें। आप या एडमिन खुद काम करें, तो वह नहीं गिना जाएगा।'};
-  if(nov>0)return {t:'कम से कम <span class="hl">1 और</span> टेक्नीशियन जोड़ें, जो काम करे',
-    s:'नवंबर में आपके '+nov+' टेक्नीशियन को काम मिला था। प्रोग्राम से जुड़ने के बाद कम से कम '+(nov+CFG.MORE_TECHS)+' टेक्नीशियन को नए कनेक्शन या सर्विस का काम दें। आप या एडमिन खुद काम करें, तो वह नहीं गिना जाएगा।'};
-  return {t:'कम से कम <span class="hl">1 नया</span> टेक्नीशियन जोड़ें, जो काम करे',
-    s:'प्रोग्राम से जुड़ने के बाद उसे कम से कम 1 नए कनेक्शन या सर्विस का काम दें। आप या एडमिन खुद काम करें, तो वह नहीं गिना जाएगा।'};
+function task1(nov){
+  /* Tier 1 (no Technician in November) adds 1; Tier 2 needs 1 more than November; unknown → neutral */
+  if(nov>0)return {t:'कम से कम <span class="hl">1 और</span> टेक्नीशियन को काम दें',s:'नवंबर में '+nov+' टेक्नीशियन को काम मिला था → अब कम से कम '+(nov+CFG.MORE_TECHS)+' को नया कनेक्शन या सर्विस का काम दें'};
+  return {t:'कम से कम <span class="hl">1 '+(nov===0?'':'नया ')+'टेक्नीशियन</span> जोड़ें और उसे काम दें',s:'नया कनेक्शन हो या सर्विस — उसे कोई भी 1 काम मिले तो गिना जाएगा'};
 }
-function factsBlock(nov){
-  var t=techLine(nov);
-  return '<div class="card facts">'+
-   '<div class="k" style="margin-bottom:8px">'+rs(CFG.AMOUNT)+' रखने के लिए ये 2 काम करें</div>'+
-   '<div class="row"><span class="ico">1</span><span>'+t.t+'<small>'+t.s+'</small></span></div>'+
-   '<div class="row"><span class="ico">2</span><span>Wiom जितने नए कनेक्शन भेजे, उनमें से कम से कम <span class="hl">'+CFG.RATE_PCT+'%</span> लगाएँ<small>जैसे 24 नए कनेक्शन मिले, तो कम से कम 6 लगाएँ। जो कनेक्शन आपने नहीं लिए, मना किए या लेकर नहीं लगाए, वे भी गिने जाएँगे। सर्विस का काम इसमें नहीं गिना जाता।</small></span></div>'+
-  '</div>'+
-  '<div class="when"><span class="wi">📅</span><span>चेक <b>'+dateHi(ms(CFG.CHECK),1)+'</b> को होगा · प्रोग्राम से जुड़ने से 31 दिसंबर तक का काम गिना जाएगा</span></div>';
+function tasksBlock(nov,first){
+  var t=task1(nov),ex=24,need=Math.floor((ex*CFG.RATE_PCT+99)/100);
+  return '<div class="v-sec'+(first?' first':'')+'"><span class="v-sn">'+(first?'बस':'बदले में')+'</span><span>31 दिसंबर तक ये 2 काम करें</span></div>'+
+   '<div class="v-task"><div class="v-num">1</div><div><div class="v-tt">'+t.t+'</div><div class="v-ts">'+t.s+'</div></div></div>'+
+   '<div class="v-task"><div class="v-num">2</div><div><div class="v-tt">Wiom के भेजे नए कनेक्शन में से कम से कम <span class="hl">'+CFG.RATE_PCT+'%</span> लगाएँ</div><div class="v-ts">यानी हर 4 में से 1</div>'+
+   '<div class="v-ex"><span class="v-dots"><i class="on"></i><i></i><i></i><i></i></span><span>'+ex+' मिले → '+need+' लगाएँ</span></div></div></div>';
 }
-function holdBlock(){
-  return '<div class="soft"><div class="sh">अगर इनमें से कोई एक काम पूरा नहीं हुआ</div><ul>'+
-    '<li>'+rs(CFG.AMOUNT)+' वापस लिए जाएँगे</li>'+
-    '<li>आगे वॉलेट में आने वाली हर रकम का '+CFG.HOLD_PCT+'% कटेगा, जब तक पूरे '+rs(CFG.AMOUNT)+' वापस न हो जाएँ</li>'+
-    '<li>कटौती नतीजा बताने के बाद ही शुरू होगी</li></ul></div>';
+function outcomeBlock(){
+  return '<div class="v-sec"><span class="v-sn">1 जनवरी</span><span>चेक के बाद क्या होगा</span></div><div class="v-outs">'+
+   '<div class="v-out ok"><div class="v-oi">✓</div><div class="v-ot">दोनों काम पूरे</div><div class="v-os">'+rs(CFG.AMOUNT)+' आपके। कुछ वापस नहीं।</div></div>'+
+   '<div class="v-out no"><div class="v-oi">–</div><div class="v-ot">कोई एक छूटा</div><div class="v-os">'+rs(CFG.AMOUNT)+' वापस: आगे हर वॉलेट रकम का '+CFG.HOLD_PCT+'% कटेगा।</div></div></div>';
 }
-var SAFE='<div class="note"><span class="i">🛡</span><span>इस प्रोग्राम से आपको मिलने वाले काम पर कोई असर नहीं पड़ता।</span></div>';
+function rulesBlock(){
+  return '<div class="v-rules"><div class="v-rh">गिनती के नियम</div><ul>'+
+   '<li>प्रोग्राम से जुड़ने से 31 दिसंबर तक का काम गिना जाएगा</li>'+
+   '<li>आप या एडमिन खुद काम करें, तो नहीं गिना जाएगा</li>'+
+   '<li>जो नए कनेक्शन नहीं लिए, मना किए या लेकर नहीं लगाए, वे भी '+CFG.RATE_PCT+'% में गिने जाएँगे</li>'+
+   '<li>सर्विस का काम सिर्फ़ काम 1 में गिना जाता है</li>'+
+   '<li>कटौती नतीजा बताने के बाद ही शुरू होगी</li>'+
+   '<li>इस प्रोग्राम से आपको मिलने वाले काम पर कोई असर नहीं</li></ul></div>';
+}
+function novOf(r){return r&&r.nov_techs!==undefined&&r.nov_techs!==null?+r.nov_techs:undefined}
 
 function cond1Card(c,final){
   var cls=c.c1?'ok':'no';
@@ -438,13 +479,12 @@ function render(r,now){
   }
   else if(st==='offered'){
     L='जुड़ने की आख़िरी तारीख '+dateHi(ms(CFG.DEADLINE));Rt=Math.max(0,Math.round((dayKey(ms(CFG.DEADLINE))-dayKey(now))/864e5))+' दिन बाकी';
-    B='<div class="top"><span class="tag">टेक्नीशियन सपोर्ट प्रोग्राम</span>'+
-      '<div class="tt">प्रोग्राम से जुड़ें और Wiom से पाएँ<span class="big">'+rs(CFG.AMOUNT)+'</span></div>'+
-      '<div class="ts">नया टेक्नीशियन जोड़ने के लिए एक बार की मदद — बस नीचे लिखे 2 काम करने का वादा करें।</div>'+
-      '<span class="eta">⏱ जुड़ने के '+CFG.PAY_HOURS+' वर्किंग घंटे के अंदर पैसे वॉलेट में</span></div>'+
-      factsBlock(r.nov_techs===undefined?undefined:+r.nov_techs)+holdBlock()+SAFE+
-      '<div class="card"><div class="ln" style="margin:0;text-align:center">प्रोग्राम से <b class="hl">'+dateHi(ms(CFG.DEADLINE),1)+'</b> तक ही जुड़ सकते हैं</div>'+
-      '<label class="chk"><input type="checkbox" id="agree"><span>मैंने दोनों काम पढ़ लिए हैं — मुझे मंज़ूर है</span></label>'+
+    B='<div class="v-hero"><span class="v-tag">टेक्नीशियन सपोर्ट प्रोग्राम</span><div class="v-hk">प्रोग्राम से जुड़ें और पाएँ</div>'+
+      '<div class="v-amt">'+rs(CFG.AMOUNT)+'</div><div class="v-hs">नया टेक्नीशियन जोड़ने के लिए Wiom से एक बार की मदद</div>'+
+      '<span class="v-eta">⏱ '+CFG.PAY_HOURS+' वर्किंग घंटे में वॉलेट में</span></div>'+
+      '<div>'+tasksBlock(novOf(r))+outcomeBlock()+rulesBlock()+'</div>'+
+      '<div><div class="v-dl">जुड़ने की आख़िरी तारीख: <span class="hl">'+dateHi(ms(CFG.DEADLINE),1)+'</span></div>'+
+      '<label class="chk"><input type="checkbox" id="agree"><span>मैंने 2 काम और नियम पढ़ लिए हैं — मुझे मंज़ूर है</span></label>'+
       '<a class="btn off" id="optin" href="#" aria-disabled="true">प्रोग्राम से जुड़ें · '+rs(CFG.AMOUNT)+' पाएँ</a></div>';
   }
   else if(st==='lapsed'){
@@ -453,12 +493,11 @@ function render(r,now){
   }
   else if(st==='optedin'||st==='delayed'){
     var due=addWorkHours(ms(r.optin_at),CFG.PAY_HOURS);
-    L='प्रोग्राम से जुड़े · '+dateHi(ms(r.optin_at))+' '+timeHi(ms(r.optin_at));Rt='चेक में '+dl+' दिन';
+    L='प्रोग्राम से जुड़े · '+dateHi(ms(r.optin_at));Rt='चेक '+dateHi(ms(CFG.CHECK),1);
     B=(st==='optedin'
-      ?'<div class="hero g"><div class="hh">आप प्रोग्राम से जुड़ गए हैं ✓</div><div class="hs">'+rs(CFG.AMOUNT)+' आपके Wiom वॉलेट में <b>'+whenHi(due,now)+'</b> तक आ जाएँगे।</div></div>'
-      :'<div class="hero a"><div class="hh">पैसे आने में देर हो रही है</div><div class="hs">'+rs(CFG.AMOUNT)+' '+whenHi(due,now)+' तक आने थे। Wiom टीम को इसकी जानकारी है और वह इसे देख रही है।</div></div>')+
-      '<div class="act"><div class="h">👷 अब नया टेक्नीशियन जोड़ें</div><div class="s">टेक्नीशियन तभी गिना जाएगा जब उसे कम से कम 1 नए कनेक्शन या सर्विस का काम मिले।</div></div>'+
-      factsBlock(r.nov_techs===undefined?undefined:+r.nov_techs)+holdBlock();
+      ?'<div class="v-hero g"><div class="v-ck">✓</div><div class="v-ht">आप प्रोग्राम से जुड़ गए हैं</div><div class="v-hs" style="margin-top:6px">'+rs(CFG.AMOUNT)+' की मदद रास्ते में है</div><span class="v-eta">'+whenHi(due,now)+' तक वॉलेट में</span></div>'
+      :'<div class="v-hero a"><div class="v-ht">पैसे आने में देर हो रही है</div><div class="v-hs" style="margin-top:6px">'+rs(CFG.AMOUNT)+' '+whenHi(due,now)+' तक आने थे। Wiom टीम इसे देख रही है।</div></div>')+
+      '<div>'+tasksBlock(novOf(r),1)+'</div>';
   }
   else if(st==='tracking'){
     L='चेक '+dateHi(ms(CFG.CHECK),1);Rt=dl+' दिन बाकी';
@@ -497,7 +536,8 @@ function render(r,now){
   }
   document.getElementById('sl').innerHTML=L||'&nbsp;';
   document.getElementById('sr').innerHTML=Rt||'&nbsp;';
-  document.getElementById('body').innerHTML=B+(st==='notlisted'?'':'<div class="foot">आँकड़े रोज़ सुबह 10 बजे तक अपडेट होते हैं'+(UPDATED?' · आख़िरी अपडेट '+dateHi(UPDATED)+' '+timeHi(UPDATED):'')+'<br>सवाल हो तो Wiom हेल्पलाइन पर कॉल करें</div>');
+  var noData=st==='offered'||st==='optedin'||st==='delayed'||st==='lapsed';
+  document.getElementById('body').innerHTML=B+(st==='notlisted'?'':'<div class="foot">'+(noData?'':'आँकड़े रोज़ सुबह 10 बजे तक अपडेट होते हैं'+(UPDATED?' · आख़िरी अपडेट '+dateHi(UPDATED)+' '+timeHi(UPDATED):'')+'<br>')+'सवाल हो तो Wiom हेल्पलाइन पर कॉल करें</div>');
   wire(st,r,now);
   try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'state',state:st},'*')}catch(e){}
   track('Page_Viewed',{},1);
