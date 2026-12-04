@@ -94,6 +94,9 @@ body{background:#EFEAF4;color:var(--text)}
 .o-dh{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#352D42;margin-bottom:10px}
 .o-dr{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:#352D42;font-weight:600;padding:8px 0;border-top:1px solid #E8E4F0}
 .o-dn{flex:none;width:22px;height:22px;border-radius:50%;background:#FFE3F3;color:#D9008D;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.o-back{background:#F4F2F8;border-radius:14px;padding:13px 15px;margin-top:4px;text-align:left}
+.o-bh{font-size:13.5px;font-weight:800;color:#352D42;margin-bottom:4px}
+.o-br{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;color:#352D42;padding:6px 0}
 .o-h{font-size:19px;font-weight:800;text-align:center;margin-bottom:22px;line-height:1.4}
 .o-tr{display:flex;gap:14px}
 .o-trail{display:flex;flex-direction:column;align-items:center;width:40px;flex:none}
@@ -141,7 +144,7 @@ function ic(name,size,col,onWhite){var c=C[col];return '<span class="blob" style
 function hero(size,col,name,onWhite){/* the one "graphic": icon in a circle with a soft halo */var c=C[col];return '<span class="blob" style="width:'+(size+36)+'px;height:'+(size+36)+'px;background:'+(onWhite?'rgba(255,255,255,.55)':c[1])+'">'+'<span class="blob" style="width:'+size+'px;height:'+size+'px;background:'+(onWhite?'#fff':c[0])+'"><span class="ms" style="font-size:'+Math.round(size*.52)+'px;color:'+(onWhite?c[0]:'#fff')+'">'+name+'</span></span></span>'}
 var I={money:'account_balance_wallet',tech:'engineering',conn:'router',cal:'event_available',join:'how_to_reg',time:'schedule',deal:'handshake',done:'task_alt'};
 var T1='1 टेक्नीशियन जोड़ें, उसे काम दें',T1s='नया कनेक्शन या सर्विस',T2='हर 4 नए कनेक्शन में से 1 लगाएँ',T2s='जैसे 24 में से 6';
-var RISK='<div class="risk"><span class="ms">info</span><span>कोई एक काम छूटा तो ₹10,000 वापस — आगे हर वॉलेट रकम का 25% कटेगा।</span></div>';
+var RISK='<div class="risk"><span class="ms">info</span><span>कोई एक काम छूटा तो ₹10,000 वापस — आगे आने वाले पैसों का 25% कटेगा, सिर्फ़ ₹10,000 पूरे होने तक।</span></div>';
 var DL='<div class="dl">जुड़ने की आख़िरी तारीख <b>15 दिसंबर</b></div>';
 var JOIN='प्रोग्राम से जुड़ें · ₹10,000 पाएँ';
 function foot(btnId,off){return '<div class="foot">'+DL+'<a class="btn'+(off?' off':'')+'" id="'+btnId+'">'+(off?'दोनों वादे टिक करें':JOIN)+'</a><div class="later">अभी नहीं</div></div>'}
@@ -177,7 +180,7 @@ var V=[
  tr(I.cal,'pink','1 जनवरी','चेक','',1)+'</section>'+
  '<section><div class="o-h">1 जनवरी को क्या होगा</div><div class="o-srow"><span class="who">दोनों काम पूरे</span><span class="ms" style="color:#A7A1B2">arrow_forward</span><span class="o-chip g">₹10,000 आपके</span></div>'+
  '<div class="o-srow"><span class="who">कोई एक छूटा</span><span class="ms" style="color:#A7A1B2">arrow_forward</span><span class="o-chip n">₹10,000 वापस</span></div>'+
- '<div class="o-tn" style="text-align:center">वापसी: आगे हर वॉलेट रकम का 25%, नतीजा बताने के बाद से</div><div class="o-verdict">आपको मिलने वाले काम पर कोई असर नहीं।</div></section>'+
+ '<div class="o-back"><div class="o-bh">₹10,000 वापस कैसे होंगे</div><div class="o-br"><span class="o-dn">1</span><span>नतीजा बताने के बाद, वॉलेट में जो भी पैसे आएँगे उसका <b>25%</b> कटेगा</span></div><div class="o-br"><span class="o-dn">2</span><span>जैसे ₹8,000 आए → ₹2,000 कटेंगे, ₹6,000 आपके</span></div><div class="o-br"><span class="o-dn">3</span><span>कुल <b>₹10,000</b> पूरे होते ही कटौती <b>बंद</b></span></div></div><div class="o-verdict">आपको मिलने वाले काम पर कोई असर नहीं।</div></section>'+
  '<section><div class="o-h">दो ज़रूरी बातें</div>'+
  '<div class="o-q">'+ic('person_off',40,'pink')+'<div><div class="q">आप या एडमिन खुद काम करें तो?</div><div class="a"><b>नहीं गिना जाएगा</b> — काम टेक्नीशियन को मिलना चाहिए।</div></div></div>'+
  '<div class="o-q">'+ic('do_not_disturb_on',40,'pink')+'<div><div class="q">जो नए कनेक्शन नहीं लिए या मना किए?</div><div class="a">वे भी <b>4 में से 1</b> की गिनती में आएँगे।</div></div></div></section>'+
