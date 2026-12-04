@@ -261,7 +261,7 @@ var SHEET_Q = (function(){
 })();
 function sheetClean(v){
   v = String(v == null ? '' : v).replace(SHEET_WS, '');
-  if (!v || v.toLowerCase() === 'default' || v.indexOf('{') >= 0 || v.indexOf('%7B') >= 0) return '';
+  if (!v || v === '0' || v.toLowerCase() === 'default' || v.toLowerCase() === 'null' || v.toLowerCase() === 'undefined' || v.indexOf('{') >= 0 || v.indexOf('%7B') >= 0) return '';
   return v.substring(0, 80);
 }
 function sheetFromEls(ids){
