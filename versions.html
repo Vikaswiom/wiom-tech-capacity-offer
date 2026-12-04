@@ -1,0 +1,178 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technician Support Program — 10 design versions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--pink:#D9008D;--pinkd:#A8006E;--pinkbg:#FFE3F3;--purple:#6D17CE;--purpbg:#F4EBFC;--green:#008043;--greenbg:#E6F6EE;--maroon:#3f2a44;--text:#181022;--t2:#665E75;--t3:#A49BB4;--line:#ECE6F1;--screen:#F7F5FA}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif}
+body{background:#EFEAF4;color:var(--text)}
+.top{position:sticky;top:0;z-index:5;background:var(--maroon);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.top h1{font-size:17px;font-weight:800}
+.top p{font-size:12.5px;opacity:.8;font-weight:500}
+.top .sw{margin-left:auto;display:flex;gap:6px}
+.top .sw button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.top .sw button.on{background:#fff;color:var(--maroon)}
+.grid{display:flex;flex-wrap:wrap;gap:34px 26px;justify-content:center;padding:28px 18px 60px}
+.item{width:340px}
+.meta{margin-bottom:10px}
+.meta .no{display:inline-block;font-size:11px;font-weight:800;color:var(--purple);background:#fff;border-radius:999px;padding:3px 10px}
+.meta h2{font-size:15.5px;font-weight:800;margin:6px 0 2px}
+.meta .why{font-size:12px;color:var(--t2);line-height:1.5;font-weight:500;min-height:36px}
+.meta .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.meta .tags span{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:#fff;color:var(--t2)}
+.meta .tags .w{background:var(--greenbg);color:var(--green)}
+.meta .tags .r{background:#FFF3D6;color:#8A5A00}
+.phone{width:340px;height:700px;border-radius:34px;background:#fff;border:9px solid #1d1622;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(40,20,60,.18)}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:#fff;display:flex;flex-direction:column}
+.scr::-webkit-scrollbar{display:none}
+.pad{padding:22px 20px}
+.hl{color:var(--pink);white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--pink);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(217,0,141,.25);text-decoration:none}
+.btn.off{background:#EEEAF2;color:var(--t3);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--t2);box-shadow:none;min-height:40px;font-size:14px}
+.later{text-align:center;font-size:14px;font-weight:700;color:var(--t2);padding:12px 0 0}
+.small{font-size:12.5px;color:var(--t2);line-height:1.65;font-weight:500}
+.cap{font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--purple)}
+.foot{margin-top:auto;padding:16px 20px 20px;background:#fff}
+.dl{text-align:center;font-size:12.5px;color:var(--t2);font-weight:600;margin-bottom:10px}
+.dl b{color:var(--pink)}
+.ill{display:block;margin:0 auto}
+/* slides */
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:none;width:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 26px 10px}
+.dots{display:flex;gap:6px;justify-content:center;padding:6px 0 14px}
+.dots i{width:7px;height:7px;border-radius:4px;background:#DED8EA;transition:all .25s}
+.dots i.on{width:22px;background:var(--pink)}
+.sh{font-size:23px;font-weight:800;line-height:1.35;margin-top:22px}
+.ss{font-size:14.5px;color:var(--t2);line-height:1.6;font-weight:500;margin-top:10px}
+.big{font-size:52px;font-weight:800;letter-spacing:-2px;color:var(--pink);line-height:1.1}
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.15);transform:translateY(105%);transition:transform .3s;padding:12px 22px 24px;z-index:3}
+.sheet.on{transform:none}
+.shade{position:absolute;inset:0;background:rgba(24,16,34,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:2}
+.shade.on{opacity:1;pointer-events:auto}
+.grab{width:40px;height:4px;border-radius:2px;background:#DED8EA;margin:0 auto 14px}
+.wc{font-size:10.5px;font-weight:800;color:var(--t2)}
+</style></head><body>
+<div class="top"><h1>Technician Support Program · 10 design versions</h1><p>Join screen, Tier 1 copy · swipe the slide versions inside the phone · Tier 2 changes one line ("1 और")</p>
+<div class="sw"><button class="on" data-show="all">सभी</button><button data-show="slide">सिर्फ़ स्लाइड</button><button data-show="page">सिर्फ़ एक पेज</button></div></div>
+<div class="grid" id="grid"></div>
+
+<script>
+/* ── illustrations (inline SVG, no image files: works inside CleverTap) ── */
+var P='#D9008D',PB='#FFE3F3',PU='#6D17CE',PUB='#F4EBFC',G='#008043',GB='#E6F6EE',M='#3f2a44';
+function svg(w,h,inner){return '<svg class="ill" width="'+w+'" height="'+h+'" viewBox="0 0 120 120" fill="none">'+inner+'</svg>'}
+var IL={
+ wallet:function(s){return svg(s,s,'<circle cx="60" cy="60" r="56" fill="'+PB+'"/><rect x="24" y="40" width="66" height="48" rx="10" fill="'+P+'"/><rect x="24" y="40" width="66" height="13" rx="6" fill="#B8007A"/><rect x="66" y="56" width="30" height="20" rx="7" fill="#fff"/><circle cx="76" cy="66" r="4" fill="'+P+'"/><circle cx="88" cy="32" r="15" fill="#FFC93C"/><text x="88" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#8A5A00">₹</text>')},
+ tech:function(s){return svg(s,s,'<circle cx="60" cy="60" r="56" fill="'+PUB+'"/><circle cx="60" cy="46" r="15" fill="#F3C9A5"/><path d="M44 44c0-10 7-17 16-17s16 7 16 17z" fill="#FFC93C"/><rect x="42" y="42" width="36" height="5" rx="2.5" fill="#E0A800"/><path d="M33 96c2-18 13-28 27-28s25 10 27 28z" fill="'+PU+'"/><rect x="54" y="70" width="12" height="16" rx="2" fill="#fff" opacity=".85"/><circle cx="92" cy="40" r="12" fill="'+P+'"/><path d="M92 34v12M86 40h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>')},
+ home:function(s){return svg(s,s,'<circle cx="60" cy="60" r="56" fill="'+GB+'"/><path d="M30 60L60 36l30 24v32H30z" fill="#fff" stroke="'+G+'" stroke-width="4" stroke-linejoin="round"/><rect x="52" y="70" width="16" height="22" rx="2" fill="'+G+'"/><path d="M47 56a18 18 0 0126 0M52 61a10 10 0 0116 0" stroke="'+P+'" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="65" r="2.5" fill="'+P+'"/>')},
+ cal:function(s){return svg(s,s,'<circle cx="60" cy="60" r="56" fill="#FFF3D6"/><rect x="30" y="32" width="60" height="58" rx="10" fill="#fff" stroke="'+M+'" stroke-width="4"/><rect x="30" y="32" width="60" height="16" rx="8" fill="'+P+'"/><path d="M44 26v12M76 26v12" stroke="'+M+'" stroke-width="4" stroke-linecap="round"/><text x="60" y="80" text-anchor="middle" font-size="26" font-weight="800" fill="'+M+'">1</text>')},
+ tick:function(s){return svg(s,s,'<circle cx="60" cy="60" r="56" fill="'+GB+'"/><circle cx="60" cy="60" r="32" fill="'+G+'"/><path d="M45 61l10 10 20-22" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')},
+ deal:function(s){return svg(s,s,'<circle cx="60" cy="60" r="56" fill="'+PB+'"/><path d="M22 62l16-16 14 6 10-6 14 10-22 20c-4 4-9 4-13 0z" fill="#F3C9A5"/><path d="M98 62L82 46l-14 6" stroke="#E0A87F" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M46 70l8 8M54 64l8 8M62 58l8 8" stroke="#C98B62" stroke-width="3" stroke-linecap="round"/>')}
+};
+function four(on,sz){var h='<span style="display:inline-flex;gap:'+(sz>20?6:4)+'px;vertical-align:middle">';for(var i=0;i<4;i++)h+='<i style="display:block;width:'+sz+'px;height:'+sz+'px;border-radius:'+(sz/3)+'px;background:'+(i<on?P:'#ECE6F1')+'"></i>';return h+'</span>'}
+var FOOT='<div class="foot"><div class="dl">जुड़ने की आख़िरी तारीख <b>15 दिसंबर</b></div><a class="btn">प्रोग्राम से जुड़ें · ₹10,000 पाएँ</a><div class="later">अभी नहीं</div></div>';
+var RISK='कोई एक काम छूटा तो ₹10,000 वापस — आगे हर वॉलेट रकम का 25% कटेगा।';
+
+/* ── the 10 versions ── */
+var V=[
+{k:'page',t:'साफ़ और खुला एक पेज',why:'आज वाली बात, आधे शब्द और दोगुनी जगह। सबसे कम बदलाव, सबसे जल्दी लाइव।',tags:['एक पेज','कम बदलाव'],html:function(){return '<div class="scr"><div class="pad" style="padding-top:34px;text-align:center">'+IL.wallet(96)+
+ '<div class="small" style="margin-top:18px;font-weight:700">टेक्नीशियन सपोर्ट प्रोग्राम</div><div class="big" style="margin-top:4px">₹10,000</div><div class="ss" style="margin-top:6px">जुड़ते ही, 3 वर्किंग घंटे में वॉलेट में</div></div>'+
+ '<div class="pad" style="padding-top:8px"><div class="cap" style="margin-bottom:16px">बदले में, 31 दिसंबर तक</div>'+
+ '<div style="display:flex;gap:14px;align-items:center;margin-bottom:22px">'+IL.tech(52)+'<div style="font-size:16px;font-weight:800;line-height:1.45">1 टेक्नीशियन जोड़ें और उसे काम दें</div></div>'+
+ '<div style="display:flex;gap:14px;align-items:center">'+IL.home(52)+'<div style="font-size:16px;font-weight:800;line-height:1.45">हर 4 नए कनेक्शन में से 1 लगाएँ</div></div>'+
+ '<div class="small" style="margin-top:26px">'+RISK+'</div></div>'+FOOT+'</div>'}},
+
+{k:'slide',t:'3 स्लाइड की कहानी',why:'हर स्लाइड पर एक बात, एक तस्वीर: मिलेगा → करना है → फिर क्या। स्वाइप करके पढ़ना आसान।',tags:['स्लाइड','CleverTap में चलेगा'],slides:[
+ function(){return IL.wallet(150)+'<div class="sh">Wiom से पाएँ<br><span class="hl" style="font-size:44px">₹10,000</span></div><div class="ss">नया टेक्नीशियन जोड़ने के लिए एक बार की मदद · 3 वर्किंग घंटे में वॉलेट में</div>'},
+ function(){return '<div style="display:flex;gap:10px">'+IL.tech(110)+IL.home(110)+'</div><div class="sh">बदले में 31 दिसंबर तक<br>बस 2 काम</div><div class="ss">① 1 टेक्नीशियन जोड़ें और उसे काम दें<br>② हर 4 नए कनेक्शन में से 1 लगाएँ</div>'},
+ function(){return IL.cal(130)+'<div class="sh">1 जनवरी को चेक</div><div class="ss">दोनों काम पूरे → ₹10,000 आपके<br><span style="font-size:13px">कोई एक छूटा → पैसे वापस, आगे हर रकम का 25% कटकर</span></div>'}
+ ]},
+
+{k:'page',t:'दो बड़ी टाइल',why:'दोनों काम दो बड़ी तस्वीर वाली टाइल में — पढ़ने से पहले दिख जाता है कि क्या करना है।',tags:['एक पेज','तस्वीर पहले'],html:function(){return '<div class="scr"><div style="background:linear-gradient(160deg,#E2109A,#A8006E);color:#fff;text-align:center;padding:34px 20px 30px;border-radius:0 0 28px 28px"><div style="font-size:13px;font-weight:700;opacity:.85">प्रोग्राम से जुड़ें और पाएँ</div><div style="font-size:50px;font-weight:800;letter-spacing:-2px">₹10,000</div><div style="font-size:12.5px;font-weight:700;opacity:.85">⏱ 3 वर्किंग घंटे में वॉलेट में</div></div>'+
+ '<div class="pad" style="padding-top:26px"><div class="cap" style="text-align:center;margin-bottom:14px">बदले में, 31 दिसंबर तक ये 2 काम</div><div style="display:flex;gap:12px">'+
+ '<div style="flex:1;background:'+PUB+';border-radius:20px;padding:18px 10px;text-align:center">'+IL.tech(74)+'<div style="font-size:14.5px;font-weight:800;margin-top:12px;line-height:1.45">1 टेक्नीशियन जोड़ें, काम दें</div></div>'+
+ '<div style="flex:1;background:'+GB+';border-radius:20px;padding:18px 10px;text-align:center">'+IL.home(74)+'<div style="font-size:14.5px;font-weight:800;margin-top:12px;line-height:1.45">4 में से 1 नया कनेक्शन लगाएँ</div></div></div>'+
+ '<div class="small" style="margin-top:22px;text-align:center">'+RISK+'</div></div>'+FOOT+'</div>'}},
+
+{k:'page',t:'सफ़र की लाइन',why:'आज से 1 जनवरी तक का रास्ता ऊपर से नीचे। "कब क्या होगा" का सवाल ही नहीं बचता।',tags:['एक पेज','समय साफ़'],html:function(){
+ var st=[[IL.wallet(46),'आज जुड़ें','15 दिसंबर तक'],[IL.tick(46),'₹10,000 वॉलेट में','3 वर्किंग घंटे में'],[IL.tech(46),'2 काम करें','1 टेक्नीशियन को काम · 4 में से 1 कनेक्शन'],[IL.cal(46),'1 जनवरी को चेक','दोनों पूरे → पैसे आपके']],h='';
+ for(var i=0;i<st.length;i++)h+='<div style="display:flex;gap:14px;position:relative;padding-bottom:'+(i<3?26:0)+'px">'+(i<3?'<span style="position:absolute;left:22px;top:48px;bottom:2px;border-left:3px dotted #DED8EA"></span>':'')+'<div style="flex:none">'+st[i][0]+'</div><div style="padding-top:4px"><div style="font-size:16px;font-weight:800">'+st[i][1]+'</div><div class="small">'+st[i][2]+'</div></div></div>';
+ return '<div class="scr"><div class="pad" style="padding-top:30px"><div class="cap">टेक्नीशियन सपोर्ट प्रोग्राम</div><div style="font-size:24px;font-weight:800;line-height:1.35;margin:8px 0 28px">Wiom से <span class="hl">₹10,000</span><br>ऐसे मिलेगा</div>'+h+'<div class="small" style="margin-top:26px">'+RISK+'</div></div>'+FOOT+'</div>'}},
+
+{k:'page',t:'सौदा: आपको · आपसे',why:'लेन-देन को बराबर दो हिस्सों में दिखाता है। पार्टनर तुरंत समझता है कि बदले में क्या चाहिए।',tags:['एक पेज','सौदे जैसा'],html:function(){return '<div class="scr"><div class="pad" style="padding-top:30px;text-align:center">'+IL.deal(90)+'<div style="font-size:22px;font-weight:800;margin-top:14px">एक सीधा सौदा</div></div>'+
+ '<div style="margin:6px 20px 0;border-radius:22px;overflow:hidden;border:1px solid var(--line)"><div style="background:'+PB+';padding:20px;text-align:center"><div class="cap" style="color:'+P+'">Wiom आपको देगा</div><div style="font-size:40px;font-weight:800;color:'+P+';letter-spacing:-1.5px">₹10,000</div><div class="small">3 वर्किंग घंटे में वॉलेट में</div></div>'+
+ '<div style="text-align:center;font-size:22px;margin:-14px 0;position:relative"><span style="background:#fff;border:1px solid var(--line);border-radius:50%;display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center">⇅</span></div>'+
+ '<div style="padding:24px 20px 20px;text-align:center"><div class="cap">आप 31 दिसंबर तक करेंगे</div><div style="font-size:15.5px;font-weight:800;line-height:1.6;margin-top:8px">1 टेक्नीशियन जोड़कर उसे काम<br>हर 4 नए कनेक्शन में से 1</div></div></div>'+
+ '<div class="small pad" style="text-align:center;padding-top:16px">'+RISK+'</div>'+FOOT+'</div>'}},
+
+{k:'page',t:'मेरा वादा (टिक करके जुड़ें)',why:'पढ़ने की जगह पार्टनर खुद दोनों वादों पर टिक करता है — दोनों टिक होने पर ही बटन खुलता है। याद भी रहता है।',tags:['एक पेज','वादा','टैप करके देखें'],html:function(id){return '<div class="scr"><div class="pad" style="padding-top:30px;text-align:center">'+IL.wallet(84)+'<div style="font-size:15px;font-weight:700;color:var(--t2);margin-top:12px">Wiom से एक बार की मदद</div><div class="big">₹10,000</div></div>'+
+ '<div class="pad" style="padding-top:4px"><div class="cap" style="margin-bottom:12px">31 दिसंबर तक मेरा वादा</div>'+
+ ['1 टेक्नीशियन जोड़ूँगा और उसे काम दूँगा','हर 4 नए कनेक्शन में से कम से कम 1 लगाऊँगा'].map(function(x,i){return '<label data-p="'+id+'" style="display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer;font-size:15px;font-weight:800;line-height:1.45"><input type="checkbox" style="width:24px;height:24px;accent-color:'+P+';flex:none">'+x+'</label>'}).join('')+
+ '<div class="small" style="margin-top:10px">'+RISK+'</div></div><div class="foot"><div class="dl">जुड़ने की आख़िरी तारीख <b>15 दिसंबर</b></div><a class="btn off" id="pb'+id+'">दोनों वादे टिक करें</a></div></div>'}},
+
+{k:'page',t:'तीन बड़े नंबर',why:'पूरा प्रोग्राम तीन नंबरों में: ₹10,000 · 1 टेक्नीशियन · 4 में 1। कम पढ़ने वाले के लिए सबसे तेज़।',tags:['एक पेज','सबसे कम शब्द'],html:function(){
+ function n(a,b,c,bg){return '<div style="background:'+bg+';border-radius:20px;padding:16px 18px;margin-bottom:12px"><div style="font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.15;color:'+c+'">'+a+'</div><div style="font-size:14.5px;font-weight:700;line-height:1.45;margin-top:2px">'+b+'</div></div>'}
+ return '<div class="scr"><div class="pad" style="padding-top:30px"><div class="cap">टेक्नीशियन सपोर्ट प्रोग्राम</div><div style="font-size:21px;font-weight:800;margin:6px 0 22px">पूरी बात, 3 नंबर में</div>'+
+ n('₹10,000','आपको मिलेंगे, जुड़ते ही<br><span class="small">3 वर्किंग घंटे में</span>',P,PB)+n('1','टेक्नीशियन जोड़ें, उसे काम दें<br><span class="small">31 दिसंबर तक</span>',PU,PUB)+n('4 में 1','नए कनेक्शन लगाएँ<br><span class="small">जैसे 24 में से 6</span>',G,GB)+
+ '<div class="small" style="margin-top:12px">'+RISK+'</div></div>'+FOOT+'</div>'}},
+
+{k:'page',t:'Wiom से बातचीत',why:'चैट जैसे छोटे संदेश — पार्टनर WhatsApp की तरह पढ़ता है, हर बबल में एक बात।',tags:['एक पेज','अपनापन'],html:function(){
+ function b(t,me){return '<div style="display:flex;justify-content:'+(me?'flex-end':'flex-start')+';margin-bottom:10px"><div style="max-width:82%;padding:11px 14px;border-radius:'+(me?'18px 18px 4px 18px':'18px 18px 18px 4px')+';background:'+(me?P:'#F3EFF6')+';color:'+(me?'#fff':'#181022')+';font-size:14.5px;font-weight:600;line-height:1.5">'+t+'</div></div>'}
+ return '<div class="scr" style="background:#FBF9FD"><div style="display:flex;gap:10px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);background:#fff"><span style="width:36px;height:36px;border-radius:50%;background:'+P+';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">W</span><div><div style="font-weight:800;font-size:14.5px">Wiom</div><div class="small" style="font-size:11px">टेक्नीशियन सपोर्ट प्रोग्राम</div></div></div><div class="pad">'+
+ b('नमस्ते! नया टेक्नीशियन जोड़ने के लिए हम आपको <b>₹10,000</b> देना चाहते हैं 🙏')+b('बदले में 31 दिसंबर तक बस 2 काम:<br>① 1 टेक्नीशियन को काम दें<br>② हर 4 नए कनेक्शन में से 1 लगाएँ')+b('पैसे क्या तुरंत मिलेंगे?',1)+b('हाँ, जुड़ने के 3 वर्किंग घंटे में वॉलेट में ✓')+b('और अगर काम पूरे न हुए?',1)+b('तो ₹10,000 वापस लेंगे — आगे की हर वॉलेट रकम से 25% कटकर।')+'</div>'+FOOT+'</div>'}},
+
+{k:'slide',t:'हर स्लाइड पर एक बात (5 स्लाइड)',why:'सबसे कम शब्द प्रति स्क्रीन: एक तस्वीर, एक लाइन। आख़िरी स्लाइड पर पूरा सार और बटन।',tags:['स्लाइड','एक लाइन प्रति स्क्रीन'],slides:[
+ function(){return IL.wallet(160)+'<div class="sh">आपके लिए <span class="hl">₹10,000</span></div><div class="ss">Wiom से एक बार की मदद</div>'},
+ function(){return IL.tick(150)+'<div class="sh">3 वर्किंग घंटे में<br>वॉलेट में</div>'},
+ function(){return IL.tech(160)+'<div class="sh">1 टेक्नीशियन जोड़ें<br>और उसे काम दें</div><div class="ss">नया कनेक्शन या सर्विस</div>'},
+ function(){return IL.home(150)+'<div class="sh">हर 4 नए कनेक्शन में<br>से 1 लगाएँ</div><div style="margin-top:14px">'+four(1,26)+'</div>'},
+ function(){return IL.cal(110)+'<div class="sh" style="font-size:20px">1 जनवरी को चेक</div><div class="ss" style="font-size:13.5px">दोनों पूरे → ₹10,000 आपके<br>कोई एक छूटा → पैसे वापस, हर रकम का 25% कटकर</div>'}
+ ]},
+
+{k:'page',t:'सबसे छोटा + "पूरी बात" शीट',why:'पहली नज़र में सिर्फ़ ₹10,000 और 2 काम। नियम नीचे से खुलने वाली शीट में — जो पढ़ना चाहे, पढ़े।',tags:['एक पेज','सबसे साफ़'],risk:'PRD: सभी 5 बातें जुड़ने से पहले दिखनी चाहिए — "पैसे वापस" वाली लाइन बाहर रखी है, बाकी नियम शीट में',html:function(id){return '<div class="scr"><div class="pad" style="padding-top:44px;text-align:center">'+IL.wallet(120)+'<div class="big" style="margin-top:20px">₹10,000</div><div class="ss">आपके लिए, नया टेक्नीशियन जोड़ने को</div>'+
+ '<div style="display:flex;justify-content:center;gap:26px;margin-top:34px"><div>'+IL.tech(60)+'<div style="font-size:13.5px;font-weight:800;margin-top:8px">1 टेक्नीशियन<br>को काम</div></div><div>'+IL.home(60)+'<div style="font-size:13.5px;font-weight:800;margin-top:8px">4 में से 1<br>कनेक्शन</div></div></div>'+
+ '<div class="small" style="margin-top:26px">31 दिसंबर तक · '+RISK+'</div><a class="btn ghost" data-sheet="'+id+'" style="margin-top:6px">पूरी बात पढ़ें ⌃</a></div>'+FOOT+
+ '<div class="shade" id="sd'+id+'" data-sheet="'+id+'"></div><div class="sheet" id="st'+id+'"><div class="grab"></div><div style="font-size:16px;font-weight:800;margin-bottom:10px">पूरी बात</div><ul class="small" style="padding-left:18px;font-size:13px;line-height:1.85"><li>जुड़ने के 3 वर्किंग घंटे में ₹10,000 वॉलेट में</li><li>जुड़ने से 31 दिसंबर तक का काम गिना जाएगा</li><li>काम 1: टेक्नीशियन को नया कनेक्शन या सर्विस का काम — आप या एडमिन का काम नहीं गिना जाएगा</li><li>काम 2: नए कनेक्शन में से 25% लगाएँ — मना किए, नहीं लिए या नहीं लगाए भी गिने जाएँगे</li><li>1 जनवरी को चेक; कोई एक छूटा तो ₹10,000 वापस, हर वॉलेट रकम का 25% कटकर, नतीजा बताने के बाद</li><li>मिलने वाले काम पर कोई असर नहीं</li></ul><a class="btn" style="margin-top:14px" data-sheet="'+id+'">समझ गया</a></div></div>'}}
+];
+
+/* ── render ── */
+function words(el){var t=el.textContent.replace(/\s+/g,' ').trim();return t?t.split(' ').length:0}
+var grid=document.getElementById('grid');
+V.forEach(function(v,i){
+  var id=i+1,ph;
+  if(v.slides){
+    var s='';v.slides.forEach(function(f){s+='<div class="slide">'+f()+'</div>'});
+    var d='';v.slides.forEach(function(_,j){d+='<i'+(j?'':' class="on"')+'></i>'});
+    ph='<div class="scr"><div class="slides" id="sl'+id+'">'+s+'</div><div class="dots" id="dt'+id+'">'+d+'</div><div class="foot" style="padding-top:4px"><a class="btn" id="nx'+id+'">आगे →</a><div class="later">अभी नहीं</div></div></div>';
+  } else ph=v.html(id);
+  var el=document.createElement('div');el.className='item';el.setAttribute('data-k',v.k);
+  el.innerHTML='<div class="meta"><span class="no">V'+id+'</span><h2>'+v.t+'</h2><div class="why">'+v.why+'</div><div class="tags">'+v.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'<span class="w" id="wc'+id+'"></span>'+(v.risk?'<span class="r" title="'+v.risk+'">⚠ PRD जाँच</span>':'')+'</div></div><div class="phone">'+ph+'</div>';
+  grid.appendChild(el);
+  var sc=el.querySelector('.scr');
+  var hide=sc.querySelector('.sheet');var n=words(sc)-(hide?words(hide):0);
+  document.getElementById('wc'+id).textContent='पहली नज़र में ~'+n+' शब्द';
+  if(v.slides){
+    var sl=document.getElementById('sl'+id),dt=document.getElementById('dt'+id).children,nx=document.getElementById('nx'+id),N=v.slides.length;
+    function cur(){return Math.round(sl.scrollLeft/sl.clientWidth)}
+    function upd(){var c=cur();for(var j=0;j<dt.length;j++)dt[j].className=j===c?'on':'';nx.textContent=c===N-1?'प्रोग्राम से जुड़ें · ₹10,000 पाएँ':'आगे →'}
+    sl.addEventListener('scroll',upd);
+    nx.addEventListener('click',function(){var c=cur();if(c<N-1)sl.scrollTo({left:(c+1)*sl.clientWidth,behavior:'smooth'})});
+    var per=Math.round(n/N);document.getElementById('wc'+id).textContent=N+' स्लाइड · हर स्लाइड ~'+per+' शब्द';
+  }
+});
+/* V6 promise ticks */
+[].forEach.call(document.querySelectorAll('label[data-p]'),function(l){l.querySelector('input').addEventListener('change',function(){
+  var id=l.getAttribute('data-p'),bx=document.querySelectorAll('label[data-p="'+id+'"] input'),all=true;
+  [].forEach.call(bx,function(b){if(!b.checked)all=false;b.parentNode.style.borderColor=b.checked?P:'#ECE6F1';b.parentNode.style.background=b.checked?PB:'#fff'});
+  var btn=document.getElementById('pb'+id);btn.className=all?'btn':'btn off';btn.textContent=all?'प्रोग्राम से जुड़ें · ₹10,000 पाएँ':'दोनों वादे टिक करें';
+})});
+/* V10 sheet */
+[].forEach.call(document.querySelectorAll('[data-sheet]'),function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-sheet');document.getElementById('st'+id).classList.toggle('on');document.getElementById('sd'+id).classList.toggle('on')})});
+/* filter */
+[].forEach.call(document.querySelectorAll('.sw button'),function(b){b.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('.sw button'),function(x){x.className=x===b?'on':''});
+  var f=b.getAttribute('data-show');[].forEach.call(document.querySelectorAll('.item'),function(it){it.style.display=(f==='all'||it.getAttribute('data-k')===f)?'':'none'});
+})});
+</script>
+</body></html>
