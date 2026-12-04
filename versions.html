@@ -132,6 +132,10 @@ body{background:#EFEAF4;color:var(--text)}
 .o-opt.lock{opacity:.4;pointer-events:none;filter:grayscale(1)}
 .o-hint{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:#665E75;margin:-12px 0 16px}
 .o-hint .ms{font-size:18px}
+.o-tog{display:flex;justify-content:flex-end;padding:14px 16px 0}
+.o-lang{border:1px solid #D7D3E0;background:#F4F2F8;color:#352D42;border-radius:999px;font-size:12.5px;font-weight:800;padding:5px 13px;cursor:pointer;font-family:inherit}
+.o-lang.dark{position:absolute;top:16px;right:16px;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff}
+.o-main section:first-of-type{padding-top:14px}
 .o-later{position:absolute;inset:0;z-index:5;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:28px}
 .o-later.on{display:flex}
 </style></head><body>
@@ -165,10 +169,10 @@ var V=[
   '<div style="display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px">'+ic(I.tech,48,'pink')+'<div><div style="font-size:15.5px;font-weight:800">1 टेक्नीशियन जोड़ें, उसे काम दें</div><div class="small">नया कनेक्शन या सर्विस</div></div></div>'+
   '<div style="display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:#fff;border-radius:16px;padding:14px">'+ic(I.conn,48,'pink')+'<div><div style="font-size:15.5px;font-weight:800">हर 4 नए कनेक्शन में से 1 लगाएँ</div><div class="small">जैसे 24 में से 6</div></div></div>'+
   '<div style="margin-top:18px">'+RISK+'</div>'}]},
-{n:12,k:'page',t:'₹750 ऑप्ट-इन जैसा पेज',why:'₹750 पेआउट पेज की सोच: पहले कवर, फिर खुले सेक्शन (मदद · सफ़र · 1 जनवरी · ज़रूरी बातें), नीचे "हाँ / अभी नहीं" चुनें। नीचे तक पढ़ने पर ही दोनों बटन चालू होते हैं।',tags:['एक पेज','कवर + चुनाव','टैप करें'],opt:1,html:function(id){
+{n:12,k:'page',t:'₹750 ऑप्ट-इन जैसा पेज',why:'₹750 पेआउट पेज की सोच: पहले कवर, फिर खुले सेक्शन (मदद · सफ़र · 1 जनवरी · ज़रूरी बातें), नीचे "हाँ / अभी नहीं" चुनें। नीचे तक पढ़ने पर ही दोनों बटन चालू होते हैं।',tags:['एक पेज','कवर + चुनाव','हिन्दी / English'],opt:1,html:function(id){
  function tr(icon,col,when,main,note,mut){return '<div class="o-tr'+(mut?' mut':'')+'"><div class="o-trail">'+ic(icon,40,mut?'grey':col)+'<span class="o-tl"></span></div><div class="o-tb"><span class="o-when">'+when+'</span><div class="o-tm">'+main+'</div>'+(note?'<div class="o-tn">'+note+'</div>':'')+'</div></div>'}
- return '<div class="o-cover" id="oc'+id+'">'+ic(I.tech,64,'pink')+'<div class="o-ey">टेक्नीशियन सपोर्ट प्रोग्राम</div><div class="o-ct">नया टेक्नीशियन जोड़ने के लिए Wiom की मदद</div><button class="o-cbtn" data-oc="'+id+'">देखें और चुनें</button></div>'+
- '<div class="scr o-main" id="om'+id+'">'+
+ return '<div class="o-cover" id="oc'+id+'"><button class="o-lang dark" data-lang="'+id+'">English</button>'+ic(I.tech,64,'pink')+'<div class="o-ey">टेक्नीशियन सपोर्ट प्रोग्राम</div><div class="o-ct">नया टेक्नीशियन जोड़ने के लिए Wiom की मदद</div><button class="o-cbtn" data-oc="'+id+'">देखें और चुनें</button></div>'+
+ '<div class="scr o-main" id="om'+id+'"><div class="o-tog"><button class="o-lang" data-lang="'+id+'">English</button></div>'+
  '<section class="o-hero"><div class="o-eyd">एक बार की मदद</div>'+ic(I.money,56,'pink')+'<div class="o-big">₹10,000</div><div class="o-bs">जुड़ते ही, वॉलेट में</div>'+
  '<div class="o-duty2"><div class="o-dh">'+ic('verified_user',32,'grey',1)+'<b>आपकी ज़िम्मेदारी</b></div>'+
  '<div class="o-dr"><span class="o-dn">1</span><span>31 दिसंबर तक कम से कम 1 टेक्नीशियन को जोड़ें।</span></div>'+
@@ -246,7 +250,7 @@ V.filter(function(v){return v.opt}).forEach(function(v){var id=v.n,m=document.ge
   var pick='';
   [].forEach.call(document.querySelectorAll('[data-o="'+id+'"]'),function(o){o.addEventListener('click',function(){if(o.classList.contains('lock'))return;pick=o.getAttribute('data-v');
     [].forEach.call(document.querySelectorAll('[data-o="'+id+'"]'),function(x){x.className='o-opt'+(x===o?' sel':'')});
-    btn.className='btn';btn.innerHTML=pick==='yes'?JOIN:'ठीक है'})});
+    btn.className='btn';btn.innerHTML=tx(btn,pick==='yes'?JOIN:'ठीक है')})});
   btn.addEventListener('click',function(){if(pick==='no')document.getElementById('ol'+id).className='o-later on'});
   document.querySelector('[data-olb="'+id+'"]').addEventListener('click',function(){document.getElementById('ol'+id).className='o-later'});
 });
@@ -266,9 +270,41 @@ setTimeout(function(){document.getElementById('wcf').textContent='~'+words(after
 document.addEventListener('click',function(e){
   var b=e.target.closest('.btn');if(!b)return;var ph=b.closest('.phone');if(!ph)return;
   if(b.classList.contains('cfok')){var c=ph.querySelector('.scr.cf');if(c&&ph!==after.querySelector('.phone')){c.className='scr cf right'}return}
-  if(b.classList.contains('off')||b.innerHTML!==JOIN)return;
+  if(b.classList.contains('off')||(b.innerHTML!==JOIN&&b.innerHTML!==EN[JOIN]))return;
   var cf=ph.querySelector('.scr.cf');if(cf)cf.className='scr cf';
 });
+
+/* ── language toggle (V12): Hindi is in the HTML; English swaps element by element ── */
+var EN={
+'टेक्नीशियन सपोर्ट प्रोग्राम':'Technician Support Program','नया टेक्नीशियन जोड़ने के लिए Wiom की मदद':'Help from Wiom to add a new Technician','देखें और चुनें':'See and choose',
+'एक बार की मदद':'One-time help','जुड़ते ही, वॉलेट में':'In your wallet as soon as you join','आपकी ज़िम्मेदारी':'Your responsibility',
+'31 दिसंबर तक कम से कम 1 टेक्नीशियन को जोड़ें।':'Add at least 1 Technician by 31 December.','हर 4 नए कनेक्शन में से कम से कम 1 लगाएँ।':'Complete at least 1 in every 4 new connections.',
+'पूरा सफ़र, एक नज़र में':'The whole journey at a glance','आज':'Today','प्रोग्राम से जुड़ें':'Join the program','15 दिसंबर तक ही जुड़ सकते हैं':'You can join only until 15 December',
+'जुड़ते ही':'As soon as you join','<span class="amt">₹10,000</span> वॉलेट में':'<span class="amt">₹10,000</span> in your wallet','31 दिसंबर तक':'By 31 December','2 काम करें':'Do 2 things',
+'कम से कम 1 टेक्नीशियन को जोड़ें और नया कनेक्शन या सर्विस का काम दें · हर 4 नए कनेक्शन में से कम से कम 1 लगाएँ':'Add at least 1 Technician and give him new connection or service work · Complete at least 1 in every 4 new connections',
+'1 जनवरी':'1 January','चेक':'Check','1 जनवरी को क्या होगा':'What happens on 1 January','दोनों काम पूरे':'Both done','₹10,000 आपके':'₹10,000 is yours','कोई एक छूटा':'Either one missed','₹10,000 वापस':'₹10,000 taken back',
+'₹10,000 वापस कैसे होंगे':'How the ₹10,000 is taken back','नतीजा बताने के बाद, वॉलेट में जो भी पैसे आएँगे उसका <b>25%</b> कटेगा':'After you are told the result, <b>25%</b> of every amount coming into your wallet is held back',
+'जैसे ₹8,000 आए → ₹2,000 कटेंगे, ₹6,000 आपके':'For example: ₹8,000 comes in → ₹2,000 held, ₹6,000 is yours','कुल <b>₹10,000</b> पूरे होते ही कटौती <b>बंद</b>':'Hold-backs <b>stop</b> once the full <b>₹10,000</b> is repaid',
+'आपको मिलने वाले काम पर कोई असर नहीं।':'No effect on the work you get.','दो ज़रूरी बातें':'Two important things','आप या एडमिन खुद काम करें तो?':'What if you or an Admin do the work?',
+'<b>नहीं गिना जाएगा</b> — काम टेक्नीशियन को मिलना चाहिए।':'<b>It does not count</b> — the work must go to the Technician.','जो नए कनेक्शन नहीं लिए या मना किए?':'New connections you did not take or declined?',
+'वे भी <b>4 में से 1</b> की गिनती में आएँगे।':'They also count in the <b>1 in 4</b>.','क्या आप प्रोग्राम से जुड़ना चाहते हैं?':'Do you want to join the program?',
+'<span class="ms">swipe_up</span>पूरा पढ़ने के बाद चुन सकेंगे':'<span class="ms">swipe_up</span>You can choose after reading to the end','हाँ, जुड़ना है':'Yes, I want to join','₹10,000 अभी · 31 दिसंबर तक 2 काम':'₹10,000 now · 2 things by 31 December',
+'अभी नहीं':'Not now','कुछ नहीं बदलेगा':'Nothing changes','जुड़ने की आख़िरी तारीख <b>15 दिसंबर</b>':'Last date to join: <b>15 December</b>','पहले ऊपर से एक चुनें':'First choose one above',
+'प्रोग्राम से जुड़ें · ₹10,000 पाएँ':'Join the program · get ₹10,000','ठीक है':'OK','ठीक है — कोई बदलाव नहीं':'OK — no change','आपका काम पहले की तरह चलता रहेगा।':'Your work continues as before.',
+'आप प्रोग्राम से जुड़ गए हैं':'You have joined the program','<b style="color:var(--text)">₹10,000</b> कुछ ही देर में आपके वॉलेट में':'<b style="color:var(--text)">₹10,000</b> will reach your wallet shortly',
+'बस 31 दिसंबर तक ये 2 काम करें':'Just do these 2 things by 31 December','1 टेक्नीशियन जोड़ें, उसे काम दें':'Add 1 Technician and give him work','हर 4 नए कनेक्शन में से 1 लगाएँ':'Complete 1 in every 4 new connections'};
+function phoneLang(el){var ph=el.closest('.phone');return ph&&ph.getAttribute('data-lang')==='en'?'en':'hi'}
+function tx(el,hi){return phoneLang(el)==='en'&&EN[hi]?EN[hi]:hi}
+function setLang(ph,lang){
+  ph.setAttribute('data-lang',lang);
+  [].forEach.call(ph.querySelectorAll('*'),function(el){
+    if(!ph.contains(el)||el.classList.contains('o-lang'))return;
+    if(lang==='en'){if(el.hasAttribute('data-hi'))return;var k=el.innerHTML.trim();if(EN[k]){el.setAttribute('data-hi',k);el.innerHTML=EN[k]}}
+    else if(el.hasAttribute('data-hi')){el.innerHTML=el.getAttribute('data-hi');el.removeAttribute('data-hi')}
+  });
+  [].forEach.call(ph.querySelectorAll('.o-lang'),function(b){b.textContent=lang==='en'?'हिन्दी':'English'});
+}
+document.addEventListener('click',function(e){var b=e.target.closest('.o-lang');if(!b)return;var ph=b.closest('.phone');setLang(ph,phoneLang(b)==='en'?'hi':'en')});
 /* filter */
 [].forEach.call(document.querySelectorAll('.sw button'),function(b){b.addEventListener('click',function(){
   [].forEach.call(document.querySelectorAll('.sw button'),function(x){x.className=x===b?'on':''});
