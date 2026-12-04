@@ -244,14 +244,14 @@ V.filter(function(v){return v.opt}).forEach(function(v){var id=v.n,m=document.ge
 /* ── confirmation after joining: support on the way + the 2 things, nothing else ── */
 function confirmScr(cls){return '<div class="scr cf '+(cls||'')+'" style="background:#fff"><div class="pad" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:40px">'+
   '<div>'+hero(80,'green','check')+'</div><div style="font-size:23px;font-weight:800;margin-top:22px">आप प्रोग्राम से जुड़ गए हैं</div>'+
-  '<div class="ss" style="margin-top:8px"><b style="color:var(--text)">₹10,000</b> की मदद रास्ते में है</div>'+
+  '<div class="ss" style="margin-top:8px"><b style="color:var(--text)">₹10,000</b> कुछ ही देर में आपके वॉलेट में</div>'+
   '<div class="cap" style="margin:36px 0 14px;color:#665E75">बस 31 दिसंबर तक ये 2 काम करें</div>'+
   '<div style="display:flex;gap:12px;align-items:center;text-align:left;margin-bottom:14px">'+ic(I.tech,44,'pink')+'<div style="font-size:15px;font-weight:800">1 टेक्नीशियन जोड़ें, उसे काम दें</div></div>'+
   '<div style="display:flex;gap:12px;align-items:center;text-align:left">'+ic(I.conn,44,'pink')+'<div style="font-size:15px;font-weight:800">हर 4 नए कनेक्शन में से 1 लगाएँ</div></div>'+
   '</div><div class="foot"><a class="btn cfok">ठीक है</a></div></div>'}
 [].forEach.call(document.querySelectorAll('#g1 .phone'),function(ph){ph.insertAdjacentHTML('beforeend',confirmScr('right'))});
 var after=document.createElement('div');after.className='item';
-after.innerHTML='<div class="meta"><span class="no" style="background:var(--green);color:#fff">जुड़ने के बाद</span><h2>पुष्टि स्क्रीन (दोनों में एक जैसी)</h2><div class="why">सिर्फ़: मदद रास्ते में है + बस 2 काम। बाकी कोई लाइन नहीं। ऊपर किसी भी फ़ोन में जुड़ें दबाकर भी देख सकते हैं।</div><div class="tags"><span class="w" id="wcf"></span></div></div><div class="phone">'+confirmScr('')+'</div>';
+after.innerHTML='<div class="meta"><span class="no" style="background:var(--green);color:#fff">जुड़ने के बाद</span><h2>पुष्टि स्क्रीन (दोनों में एक जैसी)</h2><div class="why">सिर्फ़: पैसे कुछ ही देर में वॉलेट में + बस 2 काम। बाकी कोई लाइन नहीं। ऊपर किसी भी फ़ोन में जुड़ें दबाकर भी देख सकते हैं।</div><div class="tags"><span class="w" id="wcf"></span></div></div><div class="phone">'+confirmScr('')+'</div>';
 document.getElementById('g1').appendChild(after);
 setTimeout(function(){document.getElementById('wcf').textContent='~'+words(after.querySelector('.scr'))+' शब्द'},60);
 document.addEventListener('click',function(e){
