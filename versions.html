@@ -1,5 +1,5 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technician Support Program — 3 designs for review</title>
+<title>Technician Support Program — 4 designs for review</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block">
 <style>
@@ -74,9 +74,59 @@ body{background:#EFEAF4;color:var(--text)}
 .htl{display:flex;justify-content:space-between;position:relative;padding:0 4px}
 .htl:before{content:"";position:absolute;left:30px;right:30px;top:21px;border-top:2.5px dashed #DED8EA}
 .htl>div{position:relative;width:70px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.35}
+
+/* V12 · ₹750 opt-in page style */
+.o-cover{position:absolute;inset:0;z-index:6;background:#443152;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:32px 28px}
+.o-cover.gone{display:none}
+.o-ey{font-size:12px;font-weight:700;letter-spacing:1px;color:#FFB2E4}
+.o-ct{font-size:22px;line-height:1.4;font-weight:800;max-width:22ch}
+.o-cl{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.85);max-width:28ch}
+.o-cbtn{margin-top:10px;border:0;border-radius:14px;background:#D9008D;color:#fff;font-size:16px;font-weight:800;padding:15px 30px;cursor:pointer}
+.o-main section{padding:34px 22px}
+.o-main section+section{border-top:1px solid #F4F2F8}
+.o-hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.o-eyd{font-size:12px;font-weight:700;letter-spacing:1px;color:#665E75}
+.o-big{font-size:48px;line-height:1.1;font-weight:800;color:#D9008D;letter-spacing:-1.5px}
+.o-bs{font-size:19px;font-weight:800;margin-top:-6px}
+.o-line{font-size:14.5px;color:#665E75;line-height:1.55}
+.o-duty{display:flex;gap:12px;align-items:center;text-align:left;background:#F4F2F8;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#352D42}
+.o-h{font-size:19px;font-weight:800;text-align:center;margin-bottom:22px;line-height:1.4}
+.o-tr{display:flex;gap:14px}
+.o-trail{display:flex;flex-direction:column;align-items:center;width:40px;flex:none}
+.o-tl{width:2px;flex:1;background:#FFCCED;min-height:22px}
+.o-tb{flex:1;padding-bottom:24px;text-align:left}
+.o-tr:last-child .o-tb{padding-bottom:0}
+.o-tr:last-child .o-tl{display:none}
+.o-when{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:#D9008D;display:block;margin:2px 0 3px}
+.o-tr.mut .o-when{color:#665E75}
+.o-tm{font-size:16.5px;font-weight:800;line-height:1.45}
+.o-tm .amt{color:#D9008D}
+.o-tn{font-size:13px;color:#665E75;line-height:1.55;margin-top:3px}
+.o-srow{display:flex;align-items:center;gap:10px;border:1px solid #E8E4F0;border-radius:14px;padding:13px 14px;margin-bottom:10px;text-align:left}
+.o-srow .who{flex:1;font-size:14.5px;font-weight:700;color:#352D42}
+.o-chip{font-size:14px;font-weight:800;border-radius:10px;padding:7px 11px;white-space:nowrap}
+.o-chip.g{background:#E4F5EC;color:#1B7F4B;border:1px solid #BFE6CF}
+.o-chip.n{background:#F4F2F8;color:#665E75;border:1px solid #E8E4F0}
+.o-verdict{font-size:14.5px;font-weight:800;text-align:center;margin-top:16px}
+.o-q{display:flex;gap:12px;border:1px solid #E8E4F0;border-radius:12px;padding:13px 14px;margin-bottom:10px;text-align:left}
+.o-q .q{font-size:14.5px;font-weight:800;margin-bottom:3px}
+.o-q .a{font-size:13.5px;color:#352D42;line-height:1.5}
+.o-q .a b{color:#D9008D}
+.o-opt{border:2px solid #D7D3E0;border-radius:14px;padding:15px;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;cursor:pointer;text-align:left;transition:all .15s}
+.o-opt .rd{width:22px;height:22px;border-radius:50%;border:2px solid #A7A1B2;flex:none;position:relative;margin-top:1px}
+.o-opt.sel{border-color:#D9008D;background:#FFE5F6}
+.o-opt.sel .rd{border-color:#D9008D}
+.o-opt.sel .rd:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#D9008D}
+.o-opt h3{font-size:15.5px;font-weight:800;margin-bottom:2px}
+.o-opt p{font-size:13px;color:#665E75;line-height:1.5}
+.o-bar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;background:#443152;color:#fff;padding:14px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 -4px 16px rgba(22,16,33,.16);transition:opacity .2s}
+.o-bar.off{opacity:0;pointer-events:none}
+.o-bar .ms{font-size:20px;background:rgba(255,255,255,.15);border-radius:50%;padding:1px}
+.o-later{position:absolute;inset:0;z-index:5;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:28px}
+.o-later.on{display:flex}
 </style></head><body>
-<div class="top"><h1>Technician Support Program · join screen · 3 designs for review</h1><p>Tier 1 copy (CSPs with no Technician) · Tier 2 changes one line to "1 और"</p></div>
-<div class="intro"><b>What this is:</b> the join screen a CSP sees for the Technician Support Program (₹10,000 one-time, in return for 2 things by 31 Dec: add 1 Technician who gets work, and complete 1 in 4 new connections). Three shortlisted designs, made for partners who read little. Swipe or tap inside each phone; after "जुड़ें" each one opens the same simple confirmation screen (shown last). <b>To decide:</b> which one goes live as the in-app popup and CSP page.</div><div class="grid" id="g1"></div>
+<div class="top"><h1>Technician Support Program · join screen · 4 designs for review</h1><p>Tier 1 copy (CSPs with no Technician) · Tier 2 changes one line to "1 और"</p></div>
+<div class="intro"><b>What this is:</b> the join screen a CSP sees for the Technician Support Program (₹10,000 one-time, in return for 2 things by 31 Dec: add 1 Technician who gets work, and complete 1 in 4 new connections). Three shortlisted designs plus V12 in the style of the ₹750 payout opt-in page, made for partners who read little. Swipe or tap inside each phone; after "जुड़ें" each one opens the same simple confirmation screen (shown last). <b>To decide:</b> which one goes live as the in-app popup and CSP page.</div><div class="grid" id="g1"></div>
 <script>
 /* ── one icon system: Material Symbols Rounded (filled) in a tinted circle ── */
 var C={pink:['#D9008D','#FFE3F3'],purple:['#6D17CE','#F4EBFC'],green:['#008043','#E6F6EE'],amber:['#B85C00','#FFF1D9'],blue:['#1F6FD1','#E5F0FD']};
@@ -109,7 +159,30 @@ var V=[
 {n:11,k:'slide',t:'कहानी + आख़िर में वादा',why:'V2 की 2 स्लाइड, फिर V6 का वादा: पढ़ा कम, आख़िर में खुद टिक करके जुड़ता है।',tags:['स्लाइड','V2+V6'],bg:['pink','purple','green'],promise:1,slides:[
  function(){return hero(100,'pink',I.money,1)+'<div class="sh">आपके लिए<br><span class="hl" style="font-size:44px">₹10,000</span></div><div class="ss">3 वर्किंग घंटे में वॉलेट में</div>'},
  function(){return '<div style="display:flex;gap:14px">'+ic(I.tech,88,'purple',1)+ic(I.conn,88,'green',1)+'</div><div class="sh">बदले में 31 दिसंबर तक<br>बस 2 काम</div>'},
- function(id){return '<div class="sh" style="margin:0 0 18px">मेरा वादा</div>'+promise(id)+'<div style="margin-top:8px">'+RISK+'</div>'}]}
+ function(id){return '<div class="sh" style="margin:0 0 18px">मेरा वादा</div>'+promise(id)+'<div style="margin-top:8px">'+RISK+'</div>'}]},
+{n:12,k:'page',t:'₹750 ऑप्ट-इन जैसा पेज',why:'₹750 पेआउट पेज की सोच: पहले कवर, फिर खुले सेक्शन (मदद · सफ़र · 1 जनवरी · ज़रूरी बातें), नीचे "हाँ / अभी नहीं" चुनें। नीचे की पट्टी सीधे फ़ैसले पर ले जाती है।',tags:['एक पेज','कवर + चुनाव','टैप करें'],opt:1,html:function(id){
+ function tr(icon,col,when,main,note,mut){return '<div class="o-tr'+(mut?' mut':'')+'"><div class="o-trail">'+ic(icon,40,mut?'blue':col)+'<span class="o-tl"></span></div><div class="o-tb"><span class="o-when">'+when+'</span><div class="o-tm">'+main+'</div>'+(note?'<div class="o-tn">'+note+'</div>':'')+'</div></div>'}
+ return '<div class="o-cover" id="oc'+id+'">'+ic(I.tech,64,'pink')+'<div class="o-ey">टेक्नीशियन सपोर्ट प्रोग्राम</div><div class="o-ct">नया टेक्नीशियन जोड़ने के लिए Wiom की मदद</div><div class="o-cl">इसे देखकर चुनें — प्रोग्राम से जुड़ें या अभी नहीं।</div><button class="o-cbtn" data-oc="'+id+'">देखें और चुनें</button></div>'+
+ '<div class="scr o-main" id="om'+id+'">'+
+ '<section class="o-hero"><div class="o-eyd">एक बार की मदद</div>'+ic(I.money,56,'pink')+'<div class="o-big">₹10,000</div><div class="o-bs">जुड़ते ही, वॉलेट में</div><div class="o-line">3 वर्किंग घंटे के अंदर</div>'+
+ '<div class="o-duty">'+ic('verified_user',40,'blue')+'<span><b>ज़िम्मेदारी:</b> 31 दिसंबर तक 1 टेक्नीशियन को काम दें और हर 4 नए कनेक्शन में से 1 लगाएँ।</span></div></section>'+
+ '<section><div class="o-h">पूरा सफ़र, एक नज़र में</div>'+
+ tr(I.join,'pink','आज','प्रोग्राम से जुड़ें','15 दिसंबर तक ही जुड़ सकते हैं')+
+ tr(I.money,'pink','3 वर्किंग घंटे में','<span class="amt">₹10,000</span> वॉलेट में','')+
+ tr(I.tech,'pink','31 दिसंबर तक','2 काम करें','1 टेक्नीशियन को नया कनेक्शन या सर्विस का काम · हर 4 नए कनेक्शन में से 1 लगाएँ')+
+ tr(I.cal,'pink','1 जनवरी','चेक','',1)+'</section>'+
+ '<section><div class="o-h">1 जनवरी को क्या होगा</div><div class="o-srow"><span class="who">दोनों काम पूरे</span><span class="ms" style="color:#A7A1B2">arrow_forward</span><span class="o-chip g">₹10,000 आपके</span></div>'+
+ '<div class="o-srow"><span class="who">कोई एक छूटा</span><span class="ms" style="color:#A7A1B2">arrow_forward</span><span class="o-chip n">₹10,000 वापस</span></div>'+
+ '<div class="o-tn" style="text-align:center">वापसी: आगे हर वॉलेट रकम का 25%, नतीजा बताने के बाद से</div><div class="o-verdict">आपको मिलने वाले काम पर कोई असर नहीं।</div></section>'+
+ '<section><div class="o-h">दो ज़रूरी बातें</div>'+
+ '<div class="o-q">'+ic('person_off',40,'pink')+'<div><div class="q">आप या एडमिन खुद काम करें तो?</div><div class="a"><b>नहीं गिना जाएगा</b> — काम टेक्नीशियन को मिलना चाहिए।</div></div></div>'+
+ '<div class="o-q">'+ic('do_not_disturb_on',40,'pink')+'<div><div class="q">जो नए कनेक्शन नहीं लिए या मना किए?</div><div class="a">वे भी <b>4 में से 1</b> की गिनती में आएँगे।</div></div></div></section>'+
+ '<section id="och'+id+'"><div class="o-h">क्या आप प्रोग्राम से जुड़ना चाहते हैं?</div>'+
+ '<div class="o-opt" data-o="'+id+'" data-v="yes"><span class="rd"></span><div><h3>हाँ, जुड़ना है</h3><p>₹10,000 अभी · 31 दिसंबर तक 2 काम</p></div></div>'+
+ '<div class="o-opt" data-o="'+id+'" data-v="no"><span class="rd"></span><div><h3>अभी नहीं</h3><p>कुछ नहीं बदलेगा</p></div></div>'+
+ '<div class="dl" style="margin-top:6px">जुड़ने की आख़िरी तारीख <b>15 दिसंबर</b></div><a class="btn off" id="ob'+id+'">पहले ऊपर से एक चुनें</a></section>'+
+ '<div class="o-bar" id="obar'+id+'">फ़ैसला करें <span class="ms">arrow_downward</span></div></div>'+
+ '<div class="o-later" id="ol'+id+'">'+hero(70,'blue','thumb_up')+'<div style="font-size:21px;font-weight:800;margin-top:10px">ठीक है — कोई बदलाव नहीं</div><div class="ss" style="margin-top:0">आपका काम पहले की तरह चलता रहेगा।</div><a class="btn" style="margin-top:22px" data-olb="'+id+'">ठीक है</a></div>'}}
 ];
 
 /* ── render ── */
@@ -158,6 +231,19 @@ V.filter(function(v){return v.two}).forEach(function(v){var id=v.n,a=document.ge
   document.getElementById('go'+id).addEventListener('click',function(){a.className='scr left';b.className='scr'});
   document.getElementById('bk'+id).addEventListener('click',function(){a.className='scr';b.className='scr right'})});
 
+
+/* V12 behaviour: cover → page → choose → confirm */
+V.filter(function(v){return v.opt}).forEach(function(v){var id=v.n,m=document.getElementById('om'+id),bar=document.getElementById('obar'+id),ch=document.getElementById('och'+id),btn=document.getElementById('ob'+id);
+  bar.addEventListener('click',function(){m.scrollTo({top:ch.offsetTop-10,behavior:'smooth'})});
+  m.addEventListener('scroll',function(){bar.className='o-bar'+(m.scrollTop+m.clientHeight>ch.offsetTop+80?' off':'')});
+  document.querySelector('[data-oc="'+id+'"]').addEventListener('click',function(){document.getElementById('oc'+id).className='o-cover gone'});
+  var pick='';
+  [].forEach.call(document.querySelectorAll('[data-o="'+id+'"]'),function(o){o.addEventListener('click',function(){pick=o.getAttribute('data-v');
+    [].forEach.call(document.querySelectorAll('[data-o="'+id+'"]'),function(x){x.className='o-opt'+(x===o?' sel':'')});
+    btn.className='btn';btn.innerHTML=pick==='yes'?JOIN:'ठीक है'})});
+  btn.addEventListener('click',function(){if(pick==='no')document.getElementById('ol'+id).className='o-later on'});
+  document.querySelector('[data-olb="'+id+'"]').addEventListener('click',function(){document.getElementById('ol'+id).className='o-later'});
+});
 /* ── confirmation after joining: support on the way + the 2 things, nothing else ── */
 function confirmScr(cls){return '<div class="scr cf '+(cls||'')+'" style="background:#fff"><div class="pad" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:40px">'+
   '<div>'+hero(80,'green','check')+'</div><div style="font-size:23px;font-weight:800;margin-top:22px">आप प्रोग्राम से जुड़ गए हैं</div>'+
