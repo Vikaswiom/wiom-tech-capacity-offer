@@ -1,5 +1,5 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technician Support Program — design versions</title>
+<title>Technician Support Program — 3 designs for review</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block">
 <style>
@@ -14,6 +14,8 @@ body{background:#EFEAF4;color:var(--text)}
 .top .sw{margin-left:auto;display:flex;gap:6px}
 .top .sw button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
 .top .sw button.on{background:#fff;color:var(--maroon)}
+.intro{max-width:1080px;margin:22px auto 0;padding:14px 18px;background:#fff;border-radius:14px;font-size:13.5px;line-height:1.65;color:#443D54}
+.intro b{color:#181022}
 .sec{width:100%;max-width:1120px;margin:0 auto;padding:26px 18px 0;font-size:13px;font-weight:800;color:var(--t2);letter-spacing:.3px}
 .grid{display:flex;flex-wrap:wrap;gap:34px 26px;justify-content:center;padding:18px 18px 30px}
 .item{width:340px}
@@ -72,10 +74,8 @@ body{background:#EFEAF4;color:var(--text)}
 .htl:before{content:"";position:absolute;left:30px;right:30px;top:21px;border-top:2.5px dashed #DED8EA}
 .htl>div{position:relative;width:70px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.35}
 </style></head><body>
-<div class="top"><h1>Technician Support Program · design versions</h1><p>Your picks V2 V3 V4 V6 + 10 mixes (V11–V20) · Material Symbols Rounded icons · swipe or tap inside the phones · Tier 1 copy</p>
-<div class="sw"><button class="on" data-show="all">सभी</button><button data-show="slide">स्लाइड</button><button data-show="page">एक पेज</button></div></div>
-<div class="sec">आपके चुने हुए</div><div class="grid" id="g1"></div>
-<div class="sec">नए मिक्स · V11–V20</div><div class="grid" id="g2"></div>
+<div class="top"><h1>Technician Support Program · join screen · 3 designs for review</h1><p>Tier 1 copy (CSPs with no Technician) · Tier 2 changes one line to "1 और"</p></div>
+<div class="intro"><b>What this is:</b> the join screen a CSP sees for the Technician Support Program (₹10,000 one-time, in return for 2 things by 31 Dec: add 1 Technician who gets work, and complete 1 in 4 new connections). Three shortlisted designs, made for partners who read little. Swipe or tap inside each phone. <b>To decide:</b> which one goes live as the in-app popup and CSP page.</div><div class="grid" id="g1"></div>
 <script>
 /* ── one icon system: Material Symbols Rounded (filled) in a tinted circle ── */
 var C={pink:['#D9008D','#FFE3F3'],purple:['#6D17CE','#F4EBFC'],green:['#008043','#E6F6EE'],amber:['#B85C00','#FFF1D9'],blue:['#1F6FD1','#E5F0FD']};
@@ -97,55 +97,18 @@ function slideBg(col){return C[col][1]}
 
 /* ── versions ── */
 var V=[
-/* ===== picks ===== */
 {n:2,k:'slide',t:'3 स्लाइड की कहानी',why:'हर स्लाइड पर एक बात: मिलेगा → करना है → फिर क्या।',tags:['स्लाइड'],bg:['pink','purple','amber'],slides:[
  function(){return hero(96,'pink',I.money,1)+'<div class="sh">Wiom से पाएँ<br><span class="hl" style="font-size:44px">₹10,000</span></div><div class="ss">3 वर्किंग घंटे में वॉलेट में</div>'},
  function(){return '<div style="display:flex;gap:14px">'+ic(I.tech,88,'purple',1)+ic(I.conn,88,'green',1)+'</div><div class="sh">बदले में बस 2 काम</div><div class="ss">'+T1+'<br>'+T2+'</div>'},
  function(){return hero(90,'amber',I.cal,1)+'<div class="sh">1 जनवरी को चेक</div><div class="ss">दोनों पूरे → ₹10,000 आपके</div><div style="margin-top:18px">'+RISK+'</div>'}]},
-{n:3,k:'page',t:'दो बड़ी टाइल',why:'दोनों काम दो तस्वीर वाली टाइल में — पढ़ने से पहले दिख जाता है।',tags:['एक पेज'],html:function(id){return '<div class="scr"><div style="background:linear-gradient(160deg,#E2109A,#A8006E);color:#fff;text-align:center;padding:36px 20px 32px;border-radius:0 0 28px 28px"><div style="font-size:13px;font-weight:700;opacity:.85">प्रोग्राम से जुड़ें और पाएँ</div><div style="font-size:50px;font-weight:800;letter-spacing:-2px">₹10,000</div><div style="font-size:12.5px;font-weight:700;opacity:.85">3 वर्किंग घंटे में वॉलेट में</div></div>'+
- '<div class="pad" style="padding-top:28px"><div class="cap" style="text-align:center;margin-bottom:16px">बदले में, 31 दिसंबर तक</div>'+tiles(id)+'<div style="margin-top:24px">'+RISK+'</div></div>'+foot('pb'+id)+'</div>'}},
-{n:4,k:'page',t:'सफ़र की लाइन',why:'आज से 1 जनवरी तक का रास्ता — "कब क्या होगा" साफ़।',tags:['एक पेज'],html:function(id){return '<div class="scr"><div class="pad" style="padding-top:32px"><div class="cap">टेक्नीशियन सपोर्ट प्रोग्राम</div><div style="font-size:24px;font-weight:800;line-height:1.35;margin:8px 0 30px">Wiom से <span class="hl">₹10,000</span><br>ऐसे मिलेगा</div>'+vtl(STEPS)+'<div style="margin-top:28px">'+RISK+'</div></div>'+foot('pb'+id)+'</div>'}},
 {n:6,k:'page',t:'मेरा वादा',why:'पार्टनर खुद दोनों वादे टिक करता है — तभी बटन खुलता है।',tags:['एक पेज','टैप करें'],promise:1,html:function(id){return '<div class="scr"><div class="pad" style="padding-top:34px;text-align:center">'+hero(72,'pink',I.money)+'<div style="font-size:14.5px;font-weight:700;color:var(--t2);margin-top:16px">Wiom से एक बार की मदद</div><div class="big">₹10,000</div></div>'+
  '<div class="pad" style="padding-top:6px"><div class="cap" style="margin-bottom:12px">31 दिसंबर तक मेरा वादा</div>'+promise(id)+'<div style="margin-top:12px">'+RISK+'</div></div>'+foot('pb'+id,1)+'</div>'}},
 
-/* ===== mixes ===== */
+/* ===== mixes ===== */,
 {n:11,k:'slide',t:'कहानी + आख़िर में वादा',why:'V2 की 2 स्लाइड, फिर V6 का वादा: पढ़ा कम, आख़िर में खुद टिक करके जुड़ता है।',tags:['स्लाइड','V2+V6'],bg:['pink','purple','green'],promise:1,slides:[
  function(){return hero(100,'pink',I.money,1)+'<div class="sh">आपके लिए<br><span class="hl" style="font-size:44px">₹10,000</span></div><div class="ss">3 वर्किंग घंटे में वॉलेट में</div>'},
  function(){return '<div style="display:flex;gap:14px">'+ic(I.tech,88,'purple',1)+ic(I.conn,88,'green',1)+'</div><div class="sh">बदले में 31 दिसंबर तक<br>बस 2 काम</div>'},
- function(id){return '<div class="sh" style="margin:0 0 18px">मेरा वादा</div>'+promise(id)+'<div style="margin-top:8px">'+RISK+'</div>'}]},
-{n:12,k:'slide',t:'सफ़र, एक-एक स्लाइड',why:'V4 की हर स्टेप अपनी रंगीन स्लाइड पर — एक बार में सिर्फ़ एक बात।',tags:['स्लाइड','V2+V4'],bg:['pink','green','purple','amber'],slides:[
- function(){return '<div class="cap" style="color:var(--pink)">स्टेप 1 · आज</div>'+'<div style="margin-top:18px">'+hero(96,'pink',I.join,1)+'</div><div class="sh">प्रोग्राम से जुड़ें</div><div class="ss">15 दिसंबर तक</div>'},
- function(){return '<div class="cap" style="color:var(--green)">स्टेप 2 · 3 वर्किंग घंटे में</div><div style="margin-top:18px">'+hero(96,'green',I.money,1)+'</div><div class="sh"><span style="color:var(--green)">₹10,000</span> वॉलेट में</div>'},
- function(){return '<div class="cap">स्टेप 3 · 31 दिसंबर तक</div><div style="display:flex;gap:14px;margin-top:18px">'+ic(I.tech,84,'purple',1)+ic(I.conn,84,'green',1)+'</div><div class="sh">2 काम करें</div><div class="ss">'+T1+'<br>'+T2+'</div>'},
- function(){return '<div class="cap" style="color:var(--amber)">स्टेप 4 · 1 जनवरी</div><div style="margin-top:18px">'+hero(90,'amber',I.cal,1)+'</div><div class="sh">चेक</div><div class="ss">दोनों पूरे → ₹10,000 आपके</div><div style="margin-top:16px">'+RISK+'</div>'}]},
-{n:13,k:'slide',t:'टाइल वाली स्लाइड + वादा',why:'स्लाइड 1 पैसा, स्लाइड 2 V3 की दो टाइल, स्लाइड 3 वादा।',tags:['स्लाइड','V3+V6'],bg:['pink','blue','green'],promise:1,slides:[
- function(){return hero(100,'pink',I.money,1)+'<div class="sh">Wiom से एक बार की मदद<br><span class="hl" style="font-size:44px">₹10,000</span></div>'},
- function(id){return '<div class="sh" style="margin:0 0 20px">बदले में, 31 दिसंबर तक</div><div style="width:100%">'+tiles(id)+'</div>'},
- function(id){return '<div class="sh" style="margin:0 0 18px">मेरा वादा</div>'+promise(id)+'<div style="margin-top:8px">'+RISK+'</div>'}]},
-{n:14,k:'page',t:'पिंक हेडर + छोटी सफ़र लाइन',why:'V3 का बड़ा ₹10,000 हेडर, नीचे V4 की 3 स्टेप — एक पेज पर सब, पर खुला।',tags:['एक पेज','V3+V4'],html:function(id){return '<div class="scr"><div style="background:linear-gradient(160deg,#E2109A,#A8006E);color:#fff;text-align:center;padding:34px 20px 30px;border-radius:0 0 28px 28px"><div style="font-size:13px;font-weight:700;opacity:.85">प्रोग्राम से जुड़ें और पाएँ</div><div style="font-size:50px;font-weight:800;letter-spacing:-2px">₹10,000</div><div style="font-size:12.5px;font-weight:700;opacity:.85">3 वर्किंग घंटे में वॉलेट में</div></div>'+
- '<div class="pad" style="padding-top:30px">'+vtl([[I.tech,'purple',T1,'31 दिसंबर तक'],[I.conn,'green',T2,T2s],[I.cal,'amber','1 जनवरी को चेक','दोनों पूरे → पैसे आपके']])+'<div style="margin-top:26px">'+RISK+'</div></div>'+foot('pb'+id)+'</div>'}},
-{n:15,k:'page',t:'टाइल ही वादा',why:'V3 की टाइल पर टैप = वादा (V6)। दोनों टाइल टिक होने पर बटन खुलता है।',tags:['एक पेज','V3+V6','टैप करें'],promise:1,html:function(id){return '<div class="scr"><div class="pad" style="padding-top:34px;text-align:center">'+hero(72,'pink',I.money)+'<div class="big" style="margin-top:16px">₹10,000</div><div class="ss" style="margin-top:4px">3 वर्किंग घंटे में वॉलेट में</div></div>'+
- '<div class="pad" style="padding-top:6px"><div class="cap" style="text-align:center;margin-bottom:14px">बदले में दोनों का वादा करें — टाइल दबाएँ</div>'+tiles(id,1)+'<div style="margin-top:22px">'+RISK+'</div></div>'+foot('pb'+id,1)+'</div>'}},
-{n:16,k:'slide',t:'4 रंग, 4 बातें, फिर वादा',why:'हर स्लाइड एक रंग और एक बड़ा आइकन; पाँचवीं पर वादा और बटन।',tags:['स्लाइड','V2+V6'],bg:['pink','purple','green','amber','blue'],promise:1,slides:[
- function(){return hero(104,'pink',I.money,1)+'<div class="sh"><span class="hl" style="font-size:44px">₹10,000</span><br>आपके लिए</div>'},
- function(){return hero(104,'purple',I.tech,1)+'<div class="sh">1 टेक्नीशियन जोड़ें<br>और उसे काम दें</div>'},
- function(){return hero(104,'green',I.conn,1)+'<div class="sh">हर 4 नए कनेक्शन में<br>से 1 लगाएँ</div>'},
- function(){return hero(104,'amber',I.cal,1)+'<div class="sh">1 जनवरी को चेक</div><div class="ss">दोनों पूरे → पैसे आपके</div>'},
- function(id){return '<div class="sh" style="margin:0 0 18px">मेरा वादा</div>'+promise(id)+'<div style="margin-top:8px">'+RISK+'</div>'}]},
-{n:17,k:'slide',t:'स्टोरी जैसा (टैप करके आगे)',why:'ऊपर WhatsApp-स्टेटस जैसी पट्टियाँ; स्क्रीन पर टैप = अगली बात। V4 का सफ़र।',tags:['स्लाइड','V4','टैप करें'],bg:['pink','green','purple','amber'],story:1,slides:[
- function(){return hero(104,'pink',I.money,1)+'<div class="sh">Wiom देगा<br><span class="hl" style="font-size:44px">₹10,000</span></div>'},
- function(){return hero(104,'green',I.time,1)+'<div class="sh">जुड़ने के 3 वर्किंग<br>घंटे में वॉलेट में</div>'},
- function(){return '<div style="display:flex;gap:14px">'+ic(I.tech,88,'purple',1)+ic(I.conn,88,'green',1)+'</div><div class="sh">31 दिसंबर तक 2 काम</div><div class="ss">'+T1+'<br>'+T2+'</div>'},
- function(){return hero(96,'amber',I.cal,1)+'<div class="sh">1 जनवरी को चेक</div><div class="ss">दोनों पूरे → ₹10,000 आपके</div><div style="margin-top:16px">'+RISK+'</div>'}]},
-{n:18,k:'page',t:'हेडर + वादा + छोटा सफ़र',why:'ऊपर ₹10,000, बीच में दो वादे (V6), नीचे आज→1 जनवरी की आड़ी लाइन (V4)।',tags:['एक पेज','V3+V4+V6','टैप करें'],promise:1,html:function(id){return '<div class="scr"><div style="background:linear-gradient(160deg,#E2109A,#A8006E);color:#fff;text-align:center;padding:30px 20px 26px;border-radius:0 0 28px 28px"><div style="font-size:13px;font-weight:700;opacity:.85">Wiom से एक बार की मदद</div><div style="font-size:46px;font-weight:800;letter-spacing:-2px">₹10,000</div></div>'+
- '<div class="pad" style="padding-top:24px"><div class="cap" style="margin-bottom:12px">31 दिसंबर तक मेरा वादा</div>'+promise(id)+'<div style="margin:18px 0 6px">'+htl()+'</div><div style="margin-top:16px">'+RISK+'</div></div>'+foot('pb'+id,1)+'</div>'}},
-{n:19,k:'slide',t:'3 स्लाइड: सफ़र · टाइल · वादा',why:'स्लाइड 1 पैसा + आड़ी सफ़र लाइन, स्लाइड 2 दो टाइल, स्लाइड 3 वादा। तीनों पसंद एक साथ।',tags:['स्लाइड','V3+V4+V6'],bg:['pink','purple','green'],promise:1,slides:[
- function(){return hero(90,'pink',I.money,1)+'<div class="sh" style="margin-bottom:26px"><span class="hl" style="font-size:42px">₹10,000</span><br>ऐसे मिलेगा</div><div style="width:100%">'+htl()+'</div>'},
- function(id){return '<div class="sh" style="margin:0 0 20px">बदले में बस 2 काम</div><div style="width:100%">'+tiles(id)+'</div>'},
- function(id){return '<div class="sh" style="margin:0 0 18px">मेरा वादा</div>'+promise(id)+'<div style="margin-top:8px">'+RISK+'</div>'}]},
-{n:20,k:'page',t:'दो स्क्रीन: पहले देखें, फिर वादा',why:'स्क्रीन 1 = V3 (पैसा + टाइल), "आगे" दबाने पर स्क्रीन 2 = V6 का वादा और सफ़र।',tags:['2 स्क्रीन','V3+V4+V6','टैप करें'],promise:1,two:1,html:function(id){return '<div class="scr" id="sa'+id+'"><div style="background:linear-gradient(160deg,#E2109A,#A8006E);color:#fff;text-align:center;padding:36px 20px 32px;border-radius:0 0 28px 28px"><div style="font-size:13px;font-weight:700;opacity:.85">प्रोग्राम से जुड़ें और पाएँ</div><div style="font-size:50px;font-weight:800;letter-spacing:-2px">₹10,000</div><div style="font-size:12.5px;font-weight:700;opacity:.85">3 वर्किंग घंटे में वॉलेट में</div></div>'+
- '<div class="pad" style="padding-top:30px"><div class="cap" style="text-align:center;margin-bottom:16px">बदले में, 31 दिसंबर तक</div>'+tiles(id)+'</div><div class="foot"><a class="btn" id="go'+id+'">आगे <span class="ms" style="font-size:20px">arrow_forward</span></a><div class="later">अभी नहीं</div></div></div>'+
- '<div class="scr right" id="sb'+id+'"><div class="pad" style="padding-top:22px"><a class="later" id="bk'+id+'" style="display:inline-flex;align-items:center;gap:2px;padding:0"><span class="ms" style="font-size:20px">arrow_back</span>पीछे</a><div style="font-size:22px;font-weight:800;margin:18px 0 16px">मेरा वादा</div>'+promise(id)+'<div style="margin:20px 0 4px">'+htl()+'</div><div style="margin-top:18px">'+RISK+'</div></div>'+foot('pb'+id,1)+'</div>'}}
+ function(id){return '<div class="sh" style="margin:0 0 18px">मेरा वादा</div>'+promise(id)+'<div style="margin-top:8px">'+RISK+'</div>'}]}
 ];
 
 /* ── render ── */
@@ -159,8 +122,8 @@ V.forEach(function(v){
        '<div class="foot" style="padding-top:8px"><a class="btn" id="nx'+id+'">आगे <span class="ms" style="font-size:20px">arrow_forward</span></a><div class="later">अभी नहीं</div></div></div>';
   } else ph=v.html(id);
   var el=document.createElement('div');el.className='item';el.setAttribute('data-k',v.k==='slide'?'slide':'page');
-  el.innerHTML='<div class="meta"><span class="no'+(id>10?' new':'')+'">V'+id+'</span><h2>'+v.t+'</h2><div class="why">'+v.why+'</div><div class="tags">'+v.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'<span class="w" id="wc'+id+'"></span></div></div><div class="phone">'+ph+'</div>';
-  document.getElementById(id>10?'g2':'g1').appendChild(el);
+  el.innerHTML='<div class="meta"><span class="no'+''+'">V'+id+'</span><h2>'+v.t+'</h2><div class="why">'+v.why+'</div><div class="tags">'+v.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'<span class="w" id="wc'+id+'"></span></div></div><div class="phone">'+ph+'</div>';
+  document.getElementById('g1').appendChild(el);
   v.el=el;
 });
 document.fonts&&document.fonts.ready.then(function(){V.forEach(count)});setTimeout(function(){V.forEach(count)},50);
