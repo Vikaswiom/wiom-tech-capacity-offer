@@ -1,5 +1,5 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technician Support Program — 4 designs for review</title>
+<title>Technician Support Program — 2 designs for review</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block">
 <style>
@@ -122,11 +122,14 @@ body{background:#EFEAF4;color:var(--text)}
 .o-bar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;background:#443152;color:#fff;padding:14px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 -4px 16px rgba(22,16,33,.16);transition:opacity .2s}
 .o-bar.off{opacity:0;pointer-events:none}
 .o-bar .ms{font-size:20px;background:rgba(255,255,255,.15);border-radius:50%;padding:1px}
+.o-opt.lock{opacity:.4;pointer-events:none;filter:grayscale(1)}
+.o-hint{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:#665E75;margin:-12px 0 16px}
+.o-hint .ms{font-size:18px}
 .o-later{position:absolute;inset:0;z-index:5;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:28px}
 .o-later.on{display:flex}
 </style></head><body>
-<div class="top"><h1>Technician Support Program · join screen · 4 designs for review</h1><p>Tier 1 copy (CSPs with no Technician) · Tier 2 changes one line to "1 और"</p></div>
-<div class="intro"><b>What this is:</b> the join screen a CSP sees for the Technician Support Program (₹10,000 one-time, in return for 2 things by 31 Dec: add 1 Technician who gets work, and complete 1 in 4 new connections). Three shortlisted designs plus V12 in the style of the ₹750 payout opt-in page, made for partners who read little. Swipe or tap inside each phone; after "जुड़ें" each one opens the same simple confirmation screen (shown last). <b>To decide:</b> which one goes live as the in-app popup and CSP page.</div><div class="grid" id="g1"></div>
+<div class="top"><h1>Technician Support Program · join screen · 2 designs for review</h1><p>Tier 1 copy (CSPs with no Technician) · Tier 2 changes one line to "1 और"</p></div>
+<div class="intro"><b>What this is:</b> the join screen a CSP sees for the Technician Support Program (₹10,000 one-time, in return for 2 things by 31 Dec: add 1 Technician who gets work, and complete 1 in 4 new connections). Two designs: V11 slides for partners who read little, V12 a full page like the ₹750 payout opt-in. Swipe or scroll inside each phone; after "जुड़ें" both open the same simple confirmation screen (shown last). <b>To decide:</b> which one goes live.</div><div class="grid" id="g1"></div>
 <script>
 /* ── one icon system: Material Symbols Rounded (filled) in a tinted circle ── */
 var C={pink:['#D9008D','#FFE3F3'],purple:['#6D17CE','#F4EBFC'],green:['#008043','#E6F6EE'],amber:['#B85C00','#FFF1D9'],blue:['#1F6FD1','#E5F0FD']};
@@ -141,34 +144,29 @@ function foot(btnId,off){return '<div class="foot">'+DL+'<a class="btn'+(off?' o
 function promise(id,a,b){return '<div class="pr" data-p="'+id+'"><span class="bx"><span class="ms">check</span></span>'+(a||'1 टेक्नीशियन जोड़ूँगा और उसे काम दूँगा')+'</div><div class="pr" data-p="'+id+'"><span class="bx"><span class="ms">check</span></span>'+(b||'हर 4 नए कनेक्शन में से कम से कम 1 लगाऊँगा')+'</div>'}
 function tiles(id,tap){function t(i,col,a,b){return '<div class="tile'+(tap?' tap':'')+'" '+(tap?'data-p="'+id+'"':'')+' style="background:'+C[col][1]+'">'+(tap?'<span class="ck"><span class="ms">check</span></span>':'')+ic(i,68,col,1)+'<div class="tt">'+a+'</div><div class="ts">'+b+'</div></div>'}
   return '<div style="display:flex;gap:12px">'+t(I.tech,'purple','1 टेक्नीशियन जोड़ें, काम दें',T1s)+t(I.conn,'green','4 में से 1 नया कनेक्शन लगाएँ',T2s)+'</div>'}
-var STEPS=[[I.join,'pink','आज जुड़ें','15 दिसंबर तक'],[I.money,'green','₹10,000 वॉलेट में','3 वर्किंग घंटे में'],[I.tech,'purple','2 काम करें','31 दिसंबर तक'],[I.cal,'amber','1 जनवरी को चेक','दोनों पूरे → पैसे आपके']];
+var STEPS=[[I.join,'pink','आज जुड़ें','15 दिसंबर तक'],[I.money,'green','₹10,000 वॉलेट में','3 घंटे के अंदर'],[I.tech,'purple','2 काम करें','31 दिसंबर तक'],[I.cal,'amber','1 जनवरी को चेक','दोनों पूरे → पैसे आपके']];
 function vtl(steps){var h='';steps.forEach(function(s,i){h+='<div class="tl" style="padding-bottom:'+(i<steps.length-1?24:0)+'px">'+(i<steps.length-1?'<span class="ln"></span>':'')+ic(s[0],44,s[1])+'<div style="padding-top:2px"><div style="font-size:15.5px;font-weight:800">'+s[2]+'</div><div class="small">'+s[3]+'</div></div></div>'});return h}
 function htl(){var h='<div class="htl">';STEPS.forEach(function(s){h+='<div>'+ic(s[0],44,s[1])+'<div style="margin-top:6px">'+s[2]+'</div></div>'});return h+'</div>'}
 function slideBg(col){return C[col][1]}
 
 /* ── versions ── */
 var V=[
-{n:2,k:'slide',t:'3 स्लाइड की कहानी',why:'हर स्लाइड पर एक बात: मिलेगा → करना है → फिर क्या।',tags:['स्लाइड'],bg:['pink','purple','amber'],slides:[
- function(){return hero(96,'pink',I.money,1)+'<div class="sh">Wiom से पाएँ<br><span class="hl" style="font-size:44px">₹10,000</span></div><div class="ss">3 वर्किंग घंटे में वॉलेट में</div>'},
- function(){return '<div style="display:flex;gap:14px">'+ic(I.tech,88,'purple',1)+ic(I.conn,88,'green',1)+'</div><div class="sh">बदले में बस 2 काम</div><div class="ss">'+T1+'<br>'+T2+'</div>'},
- function(){return hero(90,'amber',I.cal,1)+'<div class="sh">1 जनवरी को चेक</div><div class="ss">दोनों पूरे → ₹10,000 आपके</div><div style="margin-top:18px">'+RISK+'</div>'}]},
-{n:6,k:'page',t:'मेरा वादा',why:'पार्टनर खुद दोनों वादे टिक करता है — तभी बटन खुलता है।',tags:['एक पेज','टैप करें'],promise:1,html:function(id){return '<div class="scr"><div class="pad" style="padding-top:34px;text-align:center">'+hero(72,'pink',I.money)+'<div style="font-size:14.5px;font-weight:700;color:var(--t2);margin-top:16px">Wiom से एक बार की मदद</div><div class="big">₹10,000</div></div>'+
- '<div class="pad" style="padding-top:6px"><div class="cap" style="margin-bottom:12px">31 दिसंबर तक मेरा वादा</div>'+promise(id)+'<div style="margin-top:12px">'+RISK+'</div></div>'+foot('pb'+id,1)+'</div>'}},
-
-/* ===== mixes ===== */,
-{n:11,k:'slide',t:'कहानी + आख़िर में वादा',why:'V2 की 2 स्लाइड, फिर V6 का वादा: पढ़ा कम, आख़िर में खुद टिक करके जुड़ता है।',tags:['स्लाइड','V2+V6'],bg:['pink','purple','green'],promise:1,slides:[
- function(){return hero(100,'pink',I.money,1)+'<div class="sh">आपके लिए<br><span class="hl" style="font-size:44px">₹10,000</span></div><div class="ss">3 वर्किंग घंटे में वॉलेट में</div>'},
+{n:11,k:'slide',t:'3 स्लाइड: मदद → 2 काम',why:'स्लाइड 1 पैसा, स्लाइड 2 बदले में 2 काम, स्लाइड 3 दोनों काम साफ़-साफ़ और जुड़ने का बटन। हर स्क्रीन पर कम शब्द।',tags:['स्लाइड'],bg:['pink','purple','green'],slides:[
+ function(){return hero(100,'pink',I.money,1)+'<div class="sh">आपके लिए<br><span class="hl" style="font-size:44px">₹10,000</span></div><div class="ss">3 घंटे के अंदर वॉलेट में</div>'},
  function(){return '<div style="display:flex;gap:14px">'+ic(I.tech,88,'purple',1)+ic(I.conn,88,'green',1)+'</div><div class="sh">बदले में 31 दिसंबर तक<br>बस 2 काम</div>'},
- function(id){return '<div class="sh" style="margin:0 0 18px">मेरा वादा</div>'+promise(id)+'<div style="margin-top:8px">'+RISK+'</div>'}]},
-{n:12,k:'page',t:'₹750 ऑप्ट-इन जैसा पेज',why:'₹750 पेआउट पेज की सोच: पहले कवर, फिर खुले सेक्शन (मदद · सफ़र · 1 जनवरी · ज़रूरी बातें), नीचे "हाँ / अभी नहीं" चुनें। नीचे की पट्टी सीधे फ़ैसले पर ले जाती है।',tags:['एक पेज','कवर + चुनाव','टैप करें'],opt:1,html:function(id){
+ function(){return '<div class="sh" style="margin:0 0 22px">31 दिसंबर तक आपके 2 काम</div>'+
+  '<div style="display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px">'+ic(I.tech,48,'purple')+'<div><div style="font-size:15.5px;font-weight:800">1 टेक्नीशियन जोड़ें, उसे काम दें</div><div class="small">नया कनेक्शन या सर्विस</div></div></div>'+
+  '<div style="display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:#fff;border-radius:16px;padding:14px">'+ic(I.conn,48,'green')+'<div><div style="font-size:15.5px;font-weight:800">हर 4 नए कनेक्शन में से 1 लगाएँ</div><div class="small">जैसे 24 में से 6</div></div></div>'+
+  '<div style="margin-top:18px">'+RISK+'</div>'}]},
+{n:12,k:'page',t:'₹750 ऑप्ट-इन जैसा पेज',why:'₹750 पेआउट पेज की सोच: पहले कवर, फिर खुले सेक्शन (मदद · सफ़र · 1 जनवरी · ज़रूरी बातें), नीचे "हाँ / अभी नहीं" चुनें। नीचे तक पढ़ने पर ही दोनों बटन चालू होते हैं।',tags:['एक पेज','कवर + चुनाव','टैप करें'],opt:1,html:function(id){
  function tr(icon,col,when,main,note,mut){return '<div class="o-tr'+(mut?' mut':'')+'"><div class="o-trail">'+ic(icon,40,mut?'blue':col)+'<span class="o-tl"></span></div><div class="o-tb"><span class="o-when">'+when+'</span><div class="o-tm">'+main+'</div>'+(note?'<div class="o-tn">'+note+'</div>':'')+'</div></div>'}
  return '<div class="o-cover" id="oc'+id+'">'+ic(I.tech,64,'pink')+'<div class="o-ey">टेक्नीशियन सपोर्ट प्रोग्राम</div><div class="o-ct">नया टेक्नीशियन जोड़ने के लिए Wiom की मदद</div><div class="o-cl">इसे देखकर चुनें — प्रोग्राम से जुड़ें या अभी नहीं।</div><button class="o-cbtn" data-oc="'+id+'">देखें और चुनें</button></div>'+
  '<div class="scr o-main" id="om'+id+'">'+
- '<section class="o-hero"><div class="o-eyd">एक बार की मदद</div>'+ic(I.money,56,'pink')+'<div class="o-big">₹10,000</div><div class="o-bs">जुड़ते ही, वॉलेट में</div><div class="o-line">3 वर्किंग घंटे के अंदर</div>'+
+ '<section class="o-hero"><div class="o-eyd">एक बार की मदद</div>'+ic(I.money,56,'pink')+'<div class="o-big">₹10,000</div><div class="o-bs">जुड़ते ही, वॉलेट में</div><div class="o-line">3 घंटे के अंदर</div>'+
  '<div class="o-duty">'+ic('verified_user',40,'blue')+'<span><b>ज़िम्मेदारी:</b> 31 दिसंबर तक 1 टेक्नीशियन को काम दें और हर 4 नए कनेक्शन में से 1 लगाएँ।</span></div></section>'+
  '<section><div class="o-h">पूरा सफ़र, एक नज़र में</div>'+
  tr(I.join,'pink','आज','प्रोग्राम से जुड़ें','15 दिसंबर तक ही जुड़ सकते हैं')+
- tr(I.money,'pink','3 वर्किंग घंटे में','<span class="amt">₹10,000</span> वॉलेट में','')+
+ tr(I.money,'pink','3 घंटे के अंदर','<span class="amt">₹10,000</span> वॉलेट में','')+
  tr(I.tech,'pink','31 दिसंबर तक','2 काम करें','1 टेक्नीशियन को नया कनेक्शन या सर्विस का काम · हर 4 नए कनेक्शन में से 1 लगाएँ')+
  tr(I.cal,'pink','1 जनवरी','चेक','',1)+'</section>'+
  '<section><div class="o-h">1 जनवरी को क्या होगा</div><div class="o-srow"><span class="who">दोनों काम पूरे</span><span class="ms" style="color:#A7A1B2">arrow_forward</span><span class="o-chip g">₹10,000 आपके</span></div>'+
@@ -177,11 +175,10 @@ var V=[
  '<section><div class="o-h">दो ज़रूरी बातें</div>'+
  '<div class="o-q">'+ic('person_off',40,'pink')+'<div><div class="q">आप या एडमिन खुद काम करें तो?</div><div class="a"><b>नहीं गिना जाएगा</b> — काम टेक्नीशियन को मिलना चाहिए।</div></div></div>'+
  '<div class="o-q">'+ic('do_not_disturb_on',40,'pink')+'<div><div class="q">जो नए कनेक्शन नहीं लिए या मना किए?</div><div class="a">वे भी <b>4 में से 1</b> की गिनती में आएँगे।</div></div></div></section>'+
- '<section id="och'+id+'"><div class="o-h">क्या आप प्रोग्राम से जुड़ना चाहते हैं?</div>'+
- '<div class="o-opt" data-o="'+id+'" data-v="yes"><span class="rd"></span><div><h3>हाँ, जुड़ना है</h3><p>₹10,000 अभी · 31 दिसंबर तक 2 काम</p></div></div>'+
- '<div class="o-opt" data-o="'+id+'" data-v="no"><span class="rd"></span><div><h3>अभी नहीं</h3><p>कुछ नहीं बदलेगा</p></div></div>'+
- '<div class="dl" style="margin-top:6px">जुड़ने की आख़िरी तारीख <b>15 दिसंबर</b></div><a class="btn off" id="ob'+id+'">पहले ऊपर से एक चुनें</a></section>'+
- '<div class="o-bar" id="obar'+id+'">फ़ैसला करें <span class="ms">arrow_downward</span></div></div>'+
+ '<section id="och'+id+'"><div class="o-h">क्या आप प्रोग्राम से जुड़ना चाहते हैं?</div><div class="o-hint" id="oh'+id+'"><span class="ms">swipe_up</span>पूरा पढ़ने के बाद चुन सकेंगे</div>'+
+ '<div class="o-opt lock" data-o="'+id+'" data-v="yes"><span class="rd"></span><div><h3>हाँ, जुड़ना है</h3><p>₹10,000 अभी · 31 दिसंबर तक 2 काम</p></div></div>'+
+ '<div class="o-opt lock" data-o="'+id+'" data-v="no"><span class="rd"></span><div><h3>अभी नहीं</h3><p>कुछ नहीं बदलेगा</p></div></div>'+
+ '<div class="dl" style="margin-top:6px">जुड़ने की आख़िरी तारीख <b>15 दिसंबर</b></div><a class="btn off" id="ob'+id+'">पहले ऊपर से एक चुनें</a><div style="height:8px"></div></section>'+'</div>'+
  '<div class="o-later" id="ol'+id+'">'+hero(70,'blue','thumb_up')+'<div style="font-size:21px;font-weight:800;margin-top:10px">ठीक है — कोई बदलाव नहीं</div><div class="ss" style="margin-top:0">आपका काम पहले की तरह चलता रहेगा।</div><a class="btn" style="margin-top:22px" data-olb="'+id+'">ठीक है</a></div>'}}
 ];
 
@@ -233,12 +230,12 @@ V.filter(function(v){return v.two}).forEach(function(v){var id=v.n,a=document.ge
 
 
 /* V12 behaviour: cover → page → choose → confirm */
-V.filter(function(v){return v.opt}).forEach(function(v){var id=v.n,m=document.getElementById('om'+id),bar=document.getElementById('obar'+id),ch=document.getElementById('och'+id),btn=document.getElementById('ob'+id);
-  bar.addEventListener('click',function(){m.scrollTo({top:ch.offsetTop-10,behavior:'smooth'})});
-  m.addEventListener('scroll',function(){bar.className='o-bar'+(m.scrollTop+m.clientHeight>ch.offsetTop+80?' off':'')});
+V.filter(function(v){return v.opt}).forEach(function(v){var id=v.n,m=document.getElementById('om'+id),ch=document.getElementById('och'+id),btn=document.getElementById('ob'+id);
+  var open=0;function unlock(){if(open)return;if(m.scrollTop+m.clientHeight>=m.scrollHeight-6){open=1;[].forEach.call(document.querySelectorAll('[data-o="'+id+'"]'),function(x){x.classList.remove('lock')});document.getElementById('oh'+id).style.display='none'}}
+  m.addEventListener('scroll',unlock);
   document.querySelector('[data-oc="'+id+'"]').addEventListener('click',function(){document.getElementById('oc'+id).className='o-cover gone'});
   var pick='';
-  [].forEach.call(document.querySelectorAll('[data-o="'+id+'"]'),function(o){o.addEventListener('click',function(){pick=o.getAttribute('data-v');
+  [].forEach.call(document.querySelectorAll('[data-o="'+id+'"]'),function(o){o.addEventListener('click',function(){if(o.classList.contains('lock'))return;pick=o.getAttribute('data-v');
     [].forEach.call(document.querySelectorAll('[data-o="'+id+'"]'),function(x){x.className='o-opt'+(x===o?' sel':'')});
     btn.className='btn';btn.innerHTML=pick==='yes'?JOIN:'ठीक है'})});
   btn.addEventListener('click',function(){if(pick==='no')document.getElementById('ol'+id).className='o-later on'});
@@ -254,7 +251,7 @@ function confirmScr(cls){return '<div class="scr cf '+(cls||'')+'" style="backgr
   '</div><div class="foot"><a class="btn cfok">ठीक है</a></div></div>'}
 [].forEach.call(document.querySelectorAll('#g1 .phone'),function(ph){ph.insertAdjacentHTML('beforeend',confirmScr('right'))});
 var after=document.createElement('div');after.className='item';
-after.innerHTML='<div class="meta"><span class="no" style="background:var(--green);color:#fff">जुड़ने के बाद</span><h2>पुष्टि स्क्रीन (तीनों में एक जैसी)</h2><div class="why">सिर्फ़: मदद रास्ते में है + बस 2 काम। बाकी कोई लाइन नहीं। ऊपर किसी भी फ़ोन में जुड़ें दबाकर भी देख सकते हैं।</div><div class="tags"><span class="w" id="wcf"></span></div></div><div class="phone">'+confirmScr('')+'</div>';
+after.innerHTML='<div class="meta"><span class="no" style="background:var(--green);color:#fff">जुड़ने के बाद</span><h2>पुष्टि स्क्रीन (दोनों में एक जैसी)</h2><div class="why">सिर्फ़: मदद रास्ते में है + बस 2 काम। बाकी कोई लाइन नहीं। ऊपर किसी भी फ़ोन में जुड़ें दबाकर भी देख सकते हैं।</div><div class="tags"><span class="w" id="wcf"></span></div></div><div class="phone">'+confirmScr('')+'</div>';
 document.getElementById('g1').appendChild(after);
 setTimeout(function(){document.getElementById('wcf').textContent='~'+words(after.querySelector('.scr'))+' शब्द'},60);
 document.addEventListener('click',function(e){
